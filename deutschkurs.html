@@ -1,0 +1,1989 @@
+<title>Mein Deutschkurs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky tab bar over a single 860px column; lessons as accordions, cards and quiz as one focused panel. */
+:root{
+  --bg:#F3F6FB; --surface:#FFFFFF; --ink:#14213D; --muted:#58657F; --line:#DAE1EE;
+  --accent:#2B50D8; --accent-ink:#FFFFFF; --soft:#E6ECFB;
+  --der:#2563C9; --die:#CC3A55; --das:#1B8F62;
+  --der-bg:#E3EDFB; --die-bg:#FBE6EB; --das-bg:#DEF4EA;
+  --ok:#1B8F62; --ok-bg:#DEF4EA; --bad:#CC3A55; --bad-bg:#FBE6EB;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1424; --surface:#172036; --ink:#E8EDF8; --muted:#9AA7C2; --line:#2A3654;
+    --accent:#7C9BFF; --accent-ink:#0E1424; --soft:#212E52;
+    --der:#7FB0FF; --die:#FF8CA0; --das:#6FD7A8;
+    --der-bg:#1C2D4E; --die-bg:#4A2431; --das-bg:#17382B;
+    --ok:#6FD7A8; --ok-bg:#17382B; --bad:#FF8CA0; --bad-bg:#4A2431;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1424; --surface:#172036; --ink:#E8EDF8; --muted:#9AA7C2; --line:#2A3654;
+  --accent:#7C9BFF; --accent-ink:#0E1424; --soft:#212E52;
+  --der:#7FB0FF; --die:#FF8CA0; --das:#6FD7A8;
+  --der-bg:#1C2D4E; --die-bg:#4A2431; --das-bg:#17382B;
+  --ok:#6FD7A8; --ok-bg:#17382B; --bad:#FF8CA0; --bad-bg:#4A2431;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:860px;margin:0 auto}
+header.top{padding-block:28px 8px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:60ch}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding-block:12px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:600;padding:8px 16px;border-radius:999px;font-size:.95rem}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h2{font-family:var(--display);font-size:1.5rem;margin:28px 0 12px;letter-spacing:-.01em}
+h3{font-family:var(--display);font-size:1.1rem;margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+details.theme,details.gram{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font-size:1.4rem;color:var(--muted);line-height:1}
+details[open]>summary::after{content:"\2212"}
+.count{color:var(--muted);font-weight:500;font-size:.85rem;margin-left:8px}
+.words{padding:0 18px 12px;display:grid}
+.word{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.word .de{font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.word .fr{color:var(--ink)}
+.word .ex{grid-column:1/-1;color:var(--muted);font-size:.92rem}
+.word .ex em{font-style:normal;color:var(--ink)}
+.extra{font-weight:400;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.art{display:inline-block;font-weight:700;font-size:.8rem;padding:1px 8px;border-radius:6px;letter-spacing:.02em}
+.art.der{color:var(--der);background:var(--der-bg)}
+.art.die{color:var(--die);background:var(--die-bg)}
+.art.das{color:var(--das);background:var(--das-bg)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;color:var(--muted);font-size:.9rem}
+.spk{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.spk:hover{background:var(--soft)}
+.spk svg{width:16px;height:16px;fill:currentColor}
+.gram .body{padding:0 18px 16px;max-width:68ch}
+.gram p{margin:0 0 10px}
+.gram .rule{background:var(--soft);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
+.gram .de-ex{font-weight:600}
+.tbl{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;min-width:420px;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:var(--soft);font-size:.85rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.btn.no{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn:hover{filter:brightness(1.06)}
+.prog{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.prog>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.card{text-align:center;padding:36px 20px;display:grid;gap:14px;justify-items:center}
+.card .tag{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card .big{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+.card .big .art{font-size:.5em;vertical-align:.25em;margin-right:6px}
+.card .ans{display:grid;gap:8px;justify-items:center;border-top:1px dashed var(--line);padding-top:16px;width:100%}
+.card .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.meta{color:var(--muted);font-size:.9rem}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q{font-family:var(--display);font-size:clamp(1.4rem,5vw,2rem);font-weight:800;line-height:1.2;margin:6px 0 0;overflow-wrap:anywhere}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode{font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;display:grid;gap:4px}
+.mode:hover{border-color:var(--accent)}
+.mode b{font-family:var(--display);font-size:1.1rem}
+.mode span{color:var(--muted);font-size:.9rem}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.88rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-bottom:12px}
+.row .prog{grid-column:1/-1;margin:0}
+.row .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem}
+.wlist{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.blank{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--accent);margin:0 .15em;vertical-align:-.1em}
+.opts.row3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ans-in{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ans-in input{flex:1 1 200px;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
+.ans-in input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.fb.ok{background:var(--ok-bg)}
+.fb.no{background:var(--bad-bg)}
+.fb p{margin:0 0 6px}
+.wr textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical;min-height:140px}
+.wr textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.wr-out{white-space:pre-wrap;margin-top:14px}
+.wr-hint{background:var(--soft);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.92rem}
+.text-box{padding:0 18px 16px;max-width:68ch}
+.text-box h3{margin:12px 0 6px}
+.corr td{vertical-align:top}
+.corr del{color:var(--bad)}
+.corr ins{color:var(--ok);text-decoration:none;font-weight:600}
+.grades{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn.mid{background:transparent;border-color:var(--accent);color:var(--accent)}
+.btn.sugg{box-shadow:0 0 0 3px var(--soft),0 0 0 5px var(--accent)}
+.btn:disabled{opacity:.55;cursor:default;filter:none}
+.fb.mid{background:var(--soft)}
+.settings{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-size:.9rem}
+.dif{display:flex;gap:4px 6px;flex-wrap:wrap;justify-content:center;font-weight:600}
+.dif span{padding:0 5px;border-radius:5px}
+.dif .miss{background:var(--bad-bg);color:var(--bad)}
+.dif .extra-w{color:var(--bad);text-decoration:line-through;font-weight:500}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{display:block;width:18px;height:18px;border-radius:5px;background:var(--soft);border:1px solid var(--line)}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.dots i.today{outline:2px solid var(--ink);outline-offset:1px}
+.chat{display:grid;gap:10px;margin:12px 0}
+.bubble{max-width:88%;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere}
+.bubble.me{margin-left:auto;background:var(--soft)}
+.sp{font-weight:700;color:var(--accent)}
+.transcript p{margin:0 0 8px}
+textarea.code{width:100%;font:.8rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+@media (max-width:520px){.word{grid-template-columns:1fr}.panel{padding:16px}}
+@media (prefers-reduced-motion:reduce){.prog>i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Mein Deutschkurs</h1>
+    <p class="sub">Allemand niveau A2. Commencez par la session du matin : dix minutes qui mélangent vocabulaire, grammaire, écoute et oral.</p>
+    <div class="settings" id="settings"></div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <main id="view"></main>
+</div>
+
+<script>
+/* ---------- Données ---------- */
+const THEMES = [
+ {id:'repar', name:'Phrases de réparation (ne jamais rester bloqué)', extra:'', raw:`
+–|Kannst du das bitte wiederholen?|–|Peux-tu répéter, s'il te plaît ?|Ich habe dich nicht verstanden. Kannst du das bitte wiederholen?|Je ne t'ai pas compris. Peux-tu répéter, s'il te plaît ?
+–|Langsamer, bitte.|–|Plus lentement, s'il te plaît.|Du sprichst sehr schnell. Langsamer, bitte.|Tu parles très vite. Plus lentement, s'il te plaît.
+–|Noch einmal, bitte.|–|Encore une fois, s'il te plaît.|Ich habe das Wort nicht gehört. Noch einmal, bitte.|Je n'ai pas entendu le mot. Encore une fois, s'il te plaît.
+–|Wie bitte?|–|Pardon ? Comment ?|Wie bitte? Ich habe dich nicht gehört.|Pardon ? Je ne t'ai pas entendu.
+–|Ich verstehe das nicht.|–|Je ne comprends pas.|Entschuldigung, ich verstehe das nicht.|Excusez-moi, je ne comprends pas.
+–|Ich habe das Wort nicht verstanden.|–|Je n'ai pas compris le mot.|Ich habe das Wort nicht verstanden. Wie schreibt man das?|Je n'ai pas compris le mot. Comment ça s'écrit ?
+–|Wie schreibt man das?|–|Comment ça s'écrit ?|Das Wort ist neu für mich. Wie schreibt man das?|Ce mot est nouveau pour moi. Comment ça s'écrit ?
+–|Was heißt das auf Französisch?|–|Qu'est-ce que ça veut dire en français ?|Das Wort kenne ich nicht. Was heißt das auf Französisch?|Je ne connais pas ce mot. Qu'est-ce que ça veut dire en français ?
+–|Wie sagt man das auf Deutsch?|–|Comment dit-on ça en allemand ?|Mir fehlt ein Wort. Wie sagt man das auf Deutsch?|Il me manque un mot. Comment dit-on ça en allemand ?
+–|Kannst du das anders sagen?|–|Peux-tu le dire autrement ?|Ich verstehe den Satz nicht. Kannst du das anders sagen?|Je ne comprends pas la phrase. Peux-tu le dire autrement ?
+–|Entschuldigung, mein Deutsch ist nicht so gut.|–|Désolé, mon allemand n'est pas très bon.|Entschuldigung, mein Deutsch ist nicht so gut. Ich lerne noch.|Désolé, mon allemand n'est pas très bon. J'apprends encore.
+–|Warte, ich überlege kurz.|–|Attends, je réfléchis une seconde.|Warte, ich überlege kurz. Wie sagt man das noch?|Attends, je réfléchis une seconde. Comment on dit déjà ?
+–|Ich weiß nicht, wie das heißt.|–|Je ne sais pas comment ça s'appelle.|Das da, ich weiß nicht, wie das heißt.|Ça, là-bas, je ne sais pas comment ça s'appelle.
+`},
+ {id:'react', name:'Réactions et connecteurs oraux', extra:'', raw:`
+–|Echt?|–|Vraiment ?|Wir fahren nach Italien. – Echt? Wann denn?|On part en Italie. – Vraiment ? Quand ça ?
+–|Wirklich?|–|Vraiment ? C'est vrai ?|Er hat die Prüfung bestanden. – Wirklich?|Il a réussi l'examen. – C'est vrai ?
+–|Na klar!|–|Mais bien sûr !|Kannst du mir helfen? – Na klar!|Tu peux m'aider ? – Mais bien sûr !
+–|Kein Problem.|–|Pas de problème.|Danke für die Hilfe! – Kein Problem.|Merci pour l'aide ! – Pas de problème.
+–|Genau!|–|Exactement !|Wir treffen uns um acht. – Genau!|On se retrouve à huit heures. – Exactement !
+–|Stimmt.|–|C'est vrai, exact.|Morgen ist Sonntag. – Stimmt.|Demain, c'est dimanche. – C'est vrai.
+–|Schon gut.|–|C'est bon, pas de souci.|Tut mir leid! – Schon gut.|Désolé ! – C'est bon, pas de souci.
+–|Tut mir leid.|–|Je suis désolé.|Tut mir leid, ich bin zu spät.|Je suis désolé, je suis en retard.
+–|Na ja, es geht.|–|Bof, ça va comme ci comme ça.|Wie war der Film? – Na ja, es geht.|Comment était le film ? – Bof, ça va.
+–|Wie meinst du das?|–|Qu'est-ce que tu veux dire ?|Das ist ein bisschen kompliziert. – Wie meinst du das?|C'est un peu compliqué. – Qu'est-ce que tu veux dire ?
+–|Das ist ja toll!|–|Mais c'est super !|Wir haben ein Haus gekauft! – Das ist ja toll!|On a acheté une maison ! – Mais c'est super !
+–|Ach so!|–|Ah, d'accord !|Er ist mein Schwager. – Ach so!|C'est mon beau-frère. – Ah, d'accord !
+–|Mal sehen.|–|On verra.|Kommst du am Samstag? – Mal sehen.|Tu viens samedi ? – On verra.
+–|Auf jeden Fall.|–|En tout cas, sans faute.|Kommst du zur Party? – Auf jeden Fall.|Tu viens à la fête ? – Sans faute.
+–|Zum Beispiel am Wochenende.|–|Par exemple ce week-end.|Wann hast du Zeit? Zum Beispiel am Wochenende?|Quand as-tu le temps ? Par exemple ce week-end ?
+–|Zum Glück ist nichts passiert.|–|Heureusement, il ne s'est rien passé.|Zum Glück ist nichts passiert. Es war nur ein kleiner Unfall.|Heureusement, il ne s'est rien passé. C'était juste un petit accident.
+–|Übrigens, wie geht's deiner Mutter?|–|Au fait, comment va ta mère ?|Übrigens, wie geht's deiner Mutter? Ich habe sie lange nicht gesehen.|Au fait, comment va ta mère ? Je ne l'ai pas vue depuis longtemps.
+–|Eigentlich wollte ich zu Hause bleiben.|–|En fait, je voulais rester à la maison.|Eigentlich wollte ich zu Hause bleiben, aber ich komme mit.|En fait, je voulais rester à la maison, mais je viens avec vous.
+–|Trotzdem komme ich mit.|–|Je viens quand même.|Es regnet, aber trotzdem komme ich mit.|Il pleut, mais je viens quand même.
+–|Also, was machen wir heute?|–|Alors, qu'est-ce qu'on fait aujourd'hui ?|Wir sind fertig. Also, was machen wir heute?|On a fini. Alors, qu'est-ce qu'on fait aujourd'hui ?
+`},
+ {id:'table', name:'À table, en famille et chez les beaux-parents', extra:'', raw:`
+–|Guten Appetit!|–|Bon appétit !|Das Essen ist fertig. Guten Appetit!|Le repas est prêt. Bon appétit !
+–|Das schmeckt sehr gut!|–|C'est très bon !|Danke, das schmeckt sehr gut!|Merci, c'est très bon !
+–|Möchtest du noch etwas?|–|Tu veux encore quelque chose ?|Die Suppe ist noch da. Möchtest du noch etwas?|Il reste de la soupe. Tu veux encore quelque chose ?
+–|Danke, ich bin satt.|–|Merci, je n'ai plus faim.|Danke, ich bin satt. Es war wirklich lecker.|Merci, je n'ai plus faim. C'était vraiment délicieux.
+–|Kannst du mir bitte das Salz geben?|–|Peux-tu me passer le sel, s'il te plaît ?|Entschuldigung, kannst du mir bitte das Salz geben?|Excuse-moi, peux-tu me passer le sel, s'il te plaît ?
+–|Prost!|–|Santé !|Auf euch alle! Prost!|À vous tous ! Santé !
+–|Vielen Dank für die Einladung.|–|Merci beaucoup pour l'invitation.|Vielen Dank für die Einladung. Es war ein schöner Abend.|Merci beaucoup pour l'invitation. C'était une belle soirée.
+–|Wie geht es euch?|–|Comment allez-vous ? (famille, amis)|Hallo Mama, hallo Papa! Wie geht es euch?|Bonjour maman, bonjour papa ! Comment allez-vous ?
+–|Wie war eure Reise?|–|Comment était votre voyage ?|Ihr seid wieder da! Wie war eure Reise?|Vous êtes de retour ! Comment était votre voyage ?
+–|Schön, dich zu sehen.|–|Content de te voir.|Hallo Anna! Schön, dich zu sehen.|Bonjour Anna ! Content de te voir.
+–|Ich helfe gern in der Küche.|–|J'aide volontiers à la cuisine.|Ich helfe gern in der Küche. Was kann ich machen?|J'aide volontiers à la cuisine. Que puis-je faire ?
+–|Das Essen war wirklich lecker.|–|Le repas était vraiment délicieux.|Vielen Dank! Das Essen war wirklich lecker.|Merci beaucoup ! Le repas était vraiment délicieux.
+–|Ich bringe den Wein mit.|–|J'apporte le vin.|Ich bringe den Wein mit. Rot oder weiß?|J'apporte le vin. Rouge ou blanc ?
+–|Wir kommen gegen sieben.|–|On arrive vers sept heures.|Wir kommen gegen sieben, ist das okay?|On arrive vers sept heures, c'est bon ?
+–|Grüß deine Eltern von mir!|–|Salue tes parents de ma part !|Bis bald! Grüß deine Eltern von mir!|À bientôt ! Salue tes parents de ma part !
+–|Darf ich Ihnen helfen?|–|Puis-je vous aider ? (vouvoiement)|Darf ich Ihnen helfen? Ich decke gern den Tisch.|Puis-je vous aider ? Je mets volontiers la table.
+–|Schönen Abend noch!|–|Bonne soirée !|Danke für alles. Schönen Abend noch!|Merci pour tout. Bonne soirée !
+`},
+ {id:'maison', name:'La maison', extra:'Pluriel', raw:`
+das|Haus|Häuser|la maison|Das Haus ist groß.|La maison est grande.
+die|Wohnung|Wohnungen|l'appartement|Meine Wohnung ist klein.|Mon appartement est petit.
+das|Zimmer|Zimmer|la pièce, la chambre|Das Zimmer hat ein Fenster.|La pièce a une fenêtre.
+die|Küche|Küchen|la cuisine|Ich koche in der Küche.|Je cuisine dans la cuisine.
+der|Tisch|Tische|la table|Der Tisch ist neu.|La table est neuve.
+der|Stuhl|Stühle|la chaise|Der Stuhl steht am Tisch.|La chaise est près de la table.
+das|Fenster|Fenster|la fenêtre|Bitte mach das Fenster auf.|Ouvre la fenêtre, s'il te plaît.
+die|Tür|Türen|la porte|Die Tür ist zu.|La porte est fermée.
+das|Bett|Betten|le lit|Das Bett ist bequem.|Le lit est confortable.
+der|Schlüssel|Schlüssel|la clé|Ich suche meinen Schlüssel.|Je cherche ma clé.`},
+ {id:'essen', name:'Manger et boire', extra:'Pluriel', raw:`
+das|Brot|Brote|le pain|Ich esse Brot zum Frühstück.|Je mange du pain au petit-déjeuner.
+der|Käse|Käse|le fromage|Der Käse schmeckt gut.|Le fromage est bon.
+das|Wasser|–|l'eau|Ein Glas Wasser, bitte.|Un verre d'eau, s'il vous plaît.
+der|Kaffee|Kaffees|le café|Ich trinke gern Kaffee.|J'aime boire du café.
+die|Milch|–|le lait|Die Milch ist kalt.|Le lait est froid.
+der|Apfel|Äpfel|la pomme|Der Apfel ist rot.|La pomme est rouge.
+das|Fleisch|–|la viande|Ich esse kein Fleisch.|Je ne mange pas de viande.
+das|Gemüse|–|les légumes|Das Gemüse ist frisch.|Les légumes sont frais.
+die|Suppe|Suppen|la soupe|Die Suppe ist heiß.|La soupe est chaude.
+die|Rechnung|Rechnungen|l'addition, la facture|Die Rechnung, bitte!|L'addition, s'il vous plaît !`},
+ {id:'zeit', name:'Le temps', extra:'Pluriel', raw:`
+der|Tag|Tage|le jour|Der Tag beginnt früh.|La journée commence tôt.
+die|Woche|Wochen|la semaine|Nächste Woche habe ich Urlaub.|La semaine prochaine, je suis en congé.
+der|Monat|Monate|le mois|Der Monat hat dreißig Tage.|Le mois a trente jours.
+das|Jahr|Jahre|l'année|Das Jahr hat zwölf Monate.|L'année a douze mois.
+die|Uhr|Uhren|l'heure, la montre|Wie viel Uhr ist es?|Quelle heure est-il ?
+die|Zeit|–|le temps|Ich habe keine Zeit.|Je n'ai pas le temps.
+–|heute|–|aujourd'hui|Heute arbeite ich zu Hause.|Aujourd'hui, je travaille à la maison.
+–|morgen|–|demain|Morgen fahre ich nach Berlin.|Demain, je vais à Berlin.
+–|gestern|–|hier|Gestern war ich müde.|Hier, j'étais fatigué.
+–|spät|–|tard|Es ist schon spät.|Il est déjà tard.`},
+ {id:'familie', name:'La famille', extra:'Pluriel', raw:`
+die|Mutter|Mütter|la mère|Meine Mutter wohnt in Lyon.|Ma mère habite à Lyon.
+der|Vater|Väter|le père|Mein Vater arbeitet viel.|Mon père travaille beaucoup.
+der|Bruder|Brüder|le frère|Ich habe einen Bruder.|J'ai un frère.
+die|Schwester|Schwestern|la sœur|Meine Schwester ist älter.|Ma sœur est plus âgée.
+das|Kind|Kinder|l'enfant|Das Kind spielt im Garten.|L'enfant joue dans le jardin.
+der|Freund|Freunde|l'ami|Mein Freund kommt heute.|Mon ami vient aujourd'hui.
+die|Freundin|Freundinnen|l'amie|Meine Freundin spricht Deutsch.|Mon amie parle allemand.
+die|Familie|Familien|la famille|Die Familie isst zusammen.|La famille mange ensemble.
+der|Mann|Männer|l'homme, le mari|Der Mann liest die Zeitung.|L'homme lit le journal.
+die|Frau|Frauen|la femme|Die Frau ist Ärztin.|La femme est médecin.`},
+ {id:'stadt', name:'La ville et les trajets', extra:'Pluriel', raw:`
+die|Stadt|Städte|la ville|Die Stadt ist sehr schön.|La ville est très belle.
+die|Straße|Straßen|la rue|Die Straße ist lang.|La rue est longue.
+der|Bahnhof|Bahnhöfe|la gare|Wo ist der Bahnhof?|Où est la gare ?
+der|Zug|Züge|le train|Der Zug kommt um acht Uhr.|Le train arrive à huit heures.
+der|Bus|Busse|le bus|Ich nehme den Bus.|Je prends le bus.
+das|Auto|Autos|la voiture|Das Auto ist neu.|La voiture est neuve.
+das|Fahrrad|Fahrräder|le vélo|Ich fahre mit dem Fahrrad.|Je vais à vélo.
+die|Haltestelle|Haltestellen|l'arrêt (de bus)|Die Haltestelle ist hier.|L'arrêt est ici.
+–|links|–|à gauche|Gehen Sie links.|Allez à gauche.
+–|geradeaus|–|tout droit|Gehen Sie geradeaus.|Allez tout droit.`},
+ {id:'verben', name:'Verbes courants', extra:'Perfekt', raw:`
+–|machen|hat gemacht|faire|Was machst du heute?|Que fais-tu aujourd'hui ?
+–|gehen|ist gegangen|aller (à pied)|Wir gehen ins Kino.|Nous allons au cinéma.
+–|kommen|ist gekommen|venir|Ich komme aus Frankreich.|Je viens de France.
+–|wohnen|hat gewohnt|habiter|Ich wohne in Paris.|J'habite à Paris.
+–|arbeiten|hat gearbeitet|travailler|Er arbeitet bei einer Bank.|Il travaille dans une banque.
+–|essen|hat gegessen|manger|Wir essen um sieben.|Nous mangeons à sept heures.
+–|trinken|hat getrunken|boire|Sie trinkt Tee.|Elle boit du thé.
+–|sprechen|hat gesprochen|parler|Ich spreche ein bisschen Deutsch.|Je parle un peu allemand.
+–|kaufen|hat gekauft|acheter|Ich kaufe Brot.|J'achète du pain.
+–|verstehen|hat verstanden|comprendre|Ich verstehe das nicht.|Je ne comprends pas.`},
+ {id:'adjektive', name:'Adjectifs', extra:'Comparatif', raw:`
+–|groß|größer|grand|Das Haus ist groß.|La maison est grande.
+–|klein|kleiner|petit|Das Zimmer ist klein.|La pièce est petite.
+–|neu|neuer|nouveau, neuf|Mein Handy ist neu.|Mon téléphone est neuf.
+–|alt|älter|vieux, âgé|Die Stadt ist sehr alt.|La ville est très ancienne.
+–|gut|besser|bon, bien|Das Essen ist gut.|Le repas est bon.
+–|schlecht|schlechter|mauvais|Das Wetter ist schlecht.|Le temps est mauvais.
+–|schön|schöner|beau, joli|Der Garten ist schön.|Le jardin est beau.
+–|teuer|teurer|cher|Das Auto ist teuer.|La voiture est chère.
+–|billig|billiger|bon marché|Das Brot ist billig.|Le pain n'est pas cher.
+–|schnell|schneller|rapide|Der Zug ist schnell.|Le train est rapide.`},
+ {id:'lieux', name:'Intérieur et lieux (cours)', extra:'Pluriel', raw:`
+das|Wohnzimmer|Wohnzimmer|le salon|Ich sitze im Wohnzimmer am Computer.|Je suis assis au salon devant l'ordinateur.
+das|Schlafzimmer|Schlafzimmer|la chambre|Das Schlafzimmer ist im ersten Stock.|La chambre est au premier étage.
+das|Badezimmer|Badezimmer|la salle de bains|Das Badezimmer ist am Ende des Flurs.|La salle de bains est au bout du couloir.
+der|Flur|Flure|le couloir|Der Flur ist lang.|Le couloir est long.
+das|Büro|Büros|le bureau (la pièce)|Ich sitze am Schreibtisch im Büro.|Je suis assis à mon bureau, dans la pièce.
+der|Schreibtisch|Schreibtische|le bureau (le meuble)|Auf dem Schreibtisch liegt ein Heft.|Un cahier est posé sur le bureau.
+das|Heft|Hefte|le cahier|Das Heft liegt zwischen dem Bild und dem Buch.|Le cahier est entre le tableau et le livre.
+das|Buch|Bücher|le livre|Das Buch liegt neben der Lampe.|Le livre est à côté de la lampe.
+die|Lampe|Lampen|la lampe|Die Lampe steht auf dem Schreibtisch.|La lampe est sur le bureau.
+die|Brille|Brillen|les lunettes|Meine Brille liegt vor der Lampe.|Mes lunettes sont devant la lampe.
+die|Wasserflasche|Wasserflaschen|la bouteille d'eau|Die Wasserflasche steht neben dem Buch.|La bouteille d'eau est à côté du livre.
+das|Bild|Bilder|le tableau, l'image|An der Wand hängt ein Bild.|Un tableau est accroché au mur.
+der|Fernseher|Fernseher|la télévision|Der Fernseher steht neben dem Fenster.|La télé est à côté de la fenêtre.
+das|Bücherregal|Bücherregale|la bibliothèque (le meuble)|Das Bücherregal steht auf dem Boden.|La bibliothèque est posée sur le sol.
+der|Kratzbaum|Kratzbäume|l'arbre à chat|Der Kratzbaum steht im Büro.|L'arbre à chat est dans le bureau.
+der|Boden|Böden|le sol|Auf dem Boden liegt ein Teppich.|Il y a un tapis par terre.
+die|Wand|Wände|le mur|Das Bild hängt an der Wand.|Le tableau est accroché au mur.
+das|Erdgeschoss|Erdgeschosse|le rez-de-chaussée|Die Küche ist im Erdgeschoss.|La cuisine est au rez-de-chaussée.
+der|Stock|–|l'étage|Das Schlafzimmer ist im ersten Stock.|La chambre est au premier étage.
+die|Toilette|Toiletten|les toilettes|Die Toilette ist neben dem Büro.|Les toilettes sont à côté du bureau.
+das|Dach|Dächer|le toit|Auf dem Dach steht eine Antenne.|Il y a une antenne sur le toit.
+das|Sofa|Sofas|le canapé|Ich schlafe vor dem Fernseher auf dem Sofa ein.|Je m'endors devant la télé sur le canapé.
+der|Kühlschrank|Kühlschränke|le réfrigérateur|Der Käse steht im Kühlschrank.|Le fromage est dans le frigo.
+der|Garten|Gärten|le jardin|Wir spielen im Garten.|Nous jouons dans le jardin.
+das|Meer|Meere|la mer|Wir gehen am Meer spazieren.|Nous nous promenons au bord de la mer.
+der|Strand|Strände|la plage|Am Strand ist es schön.|C'est agréable à la plage.
+die|Küste|Küsten|la côte|Unser Haus liegt an der Küste.|Notre maison est sur la côte.
+das|Schwimmbad|Schwimmbäder|la piscine|Gestern war ich im Schwimmbad.|Hier, j'étais à la piscine.
+die|Schule|Schulen|l'école|Die Kinder sind in der Schule.|Les enfants sont à l'école.
+der|Schulhof|Schulhöfe|la cour d'école|Die Schüler laufen auf den Schulhof.|Les élèves courent dans la cour.
+die|Apotheke|Apotheken|la pharmacie|Ich gehe in die Apotheke.|Je vais à la pharmacie.
+das|Kino|Kinos|le cinéma|Wir waren gestern im Kino.|Hier, nous étions au cinéma.
+das|Theater|Theater|le théâtre|Heute ist das Theater geschlossen.|Aujourd'hui, le théâtre est fermé.
+der|Supermarkt|Supermärkte|le supermarché|Ich kaufe im Supermarkt ein.|Je fais mes courses au supermarché.
+das|Einkaufszentrum|Einkaufszentren|le centre commercial|Am Wochenende gehen wir ins Einkaufszentrum.|Le week-end, nous allons au centre commercial.
+der|Bildschirm|Bildschirme|l'écran|Der Bildschirm steht auf dem Schreibtisch.|L'écran est sur le bureau.
+der|Computer|Computer|l'ordinateur|Der Computer steht neben der Lampe.|L'ordinateur est à côté de la lampe.
+die|Brieftasche|Brieftaschen|le portefeuille|Die Brieftasche liegt unter dem Heft.|Le portefeuille est sous le cahier.
+der|Rahmen|Rahmen|le cadre|Das Bild hat einen schönen Rahmen.|Le tableau a un joli cadre.
+die|Katze|Katzen|le chat|Die Katze sitzt auf dem Kratzbaum.|Le chat est assis sur l'arbre à chat.
+die|Heizung|Heizungen|le chauffage|Unter dem Fenster ist die Heizung.|Sous la fenêtre se trouve le chauffage.
+die|Pflanze|Pflanzen|la plante|Die Pflanze steht vor dem Fenster.|La plante est devant la fenêtre.
+der|Zettel|Zettel|la feuille, le petit mot|Auf dem Zettel steht meine Adresse.|Mon adresse est écrite sur le papier.
+die|Papierrolle|Papierrollen|le rouleau de papier|Die Papierrollen liegen hinter dem Regal.|Les rouleaux de papier sont derrière l'étagère.
+die|Steckdose|Steckdosen|la prise de courant|Die Steckdose ist an der Wand.|La prise est au mur.
+der|Fotoapparat|Fotoapparate|l'appareil photo|Der Fotoapparat liegt auf dem Tisch.|L'appareil photo est sur la table.
+der|Regenschirm|Regenschirme|le parapluie|Der Regenschirm steht neben der Tür.|Le parapluie est à côté de la porte.
+der|Berg|Berge|la montagne|Wir fahren in die Berge.|Nous allons à la montagne.
+die|Tasse|Tassen|la tasse|Die Tasse steht zwischen dem Buch und der Lampe.|La tasse est entre le livre et la lampe.
+das|Regal|Regale|l'étagère|Das Regal hängt an der Wand.|L'étagère est fixée au mur.`},
+ {id:'verben100', name:'Les 100 verbes les plus utilisés', extra:'Perfekt', raw:`
+–|sein|ist gewesen|être|Ich bin müde.|Je suis fatigué.
+–|haben|hat gehabt|avoir|Ich habe einen Bruder.|J'ai un frère.
+–|werden|ist geworden|devenir|Es wird kalt.|Il commence à faire froid.
+–|können|hat gekonnt|pouvoir / être capable de|Ich kann gut schwimmen.|Je sais bien nager.
+–|müssen|hat gemusst|devoir, une obligation absolue|Ich muss heute arbeiten.|Je dois travailler aujourd'hui.
+–|sagen|hat gesagt|dire|Was sagst du?|Que dis-tu ?
+–|geben|hat gegeben|donner|Ich gebe dir den Schlüssel.|Je te donne la clé.
+–|sollen|hat gesollt|devoir (ordre, conseil, alternatives possibles)|Du sollst mehr schlafen.|Tu devrais dormir davantage.
+–|wollen|hat gewollt|vouloir|Ich will einen Kaffee.|Je veux un café.
+–|wissen|hat gewusst|savoir|Ich weiß es nicht.|Je ne le sais pas.
+–|sehen|hat gesehen|voir|Ich sehe das Meer.|Je vois la mer.
+–|lassen|hat gelassen|laisser faire / faire faire quelque chose par quelqu'un|Ich lasse mein Auto reparieren.|Je fais réparer ma voiture.
+–|stehen|hat gestanden|être debout / être dressé|Die Flasche steht auf dem Tisch.|La bouteille est sur la table.
+–|finden|hat gefunden|trouver|Ich finde meinen Schlüssel nicht.|Je ne trouve pas ma clé.
+–|bleiben|ist geblieben|rester|Heute bleibe ich zu Hause.|Aujourd'hui, je reste chez moi.
+–|liegen|hat gelegen|être couché / se trouver|Das Buch liegt auf dem Tisch.|Le livre est sur la table.
+–|heißen|hat geheißen|s'appeler|Wie heißt du?|Comment t'appelles-tu ?
+–|denken|hat gedacht|penser|Ich denke an dich.|Je pense à toi.
+–|nehmen|hat genommen|prendre|Ich nehme den Bus.|Je prends le bus.
+–|tun|hat getan|faire / agir|Man tut, was man kann.|On fait ce qu'on peut.
+–|dürfen|hat gedurft|pouvoir / avoir le droit|Hier darf man nicht parken.|Ici, on n'a pas le droit de se garer.
+–|glauben|hat geglaubt|croire|Ich glaube dir.|Je te crois.
+–|halten|hat gehalten|arrêter un mouvement / tenir|Der Bus hält an der Haltestelle.|Le bus s'arrête à l'arrêt.
+–|nennen|hat genannt|appeler / s'appeler / se nommer|Man nennt ihn Jan.|On l'appelle Jan.
+–|mögen|hat gemocht|avoir envie de / vouloir / aimer quelque chose|Ich mag Kaffee.|J'aime le café.
+–|zeigen|hat gezeigt|montrer|Er zeigt mir die Stadt.|Il me montre la ville.
+–|führen|hat geführt|diriger|Sie führt ein Unternehmen.|Elle dirige une entreprise.
+–|bringen|hat gebracht|apporter|Ich bringe Brot mit.|J'apporte du pain.
+–|leben|hat gelebt|vivre|Sie lebt in Berlin.|Elle vit à Berlin.
+–|fahren|ist gefahren|conduire / rouler / aller|Wir fahren nach Berlin.|Nous allons à Berlin.
+–|meinen|hat gemeint|penser / croire / vouloir dire|Was meinst du?|Qu'en penses-tu ?
+–|fragen|hat gefragt|interroger|Ich frage den Lehrer.|Je pose la question au professeur.
+–|kennen|hat gekannt|connaître|Ich kenne ihn gut.|Je le connais bien.
+–|gelten|hat gegolten|être considéré|Er gilt als Experte.|Il est considéré comme un expert.
+–|stellen|hat gestellt|mettre en place / se placer|Ich stelle die Flasche auf den Tisch.|Je pose la bouteille sur la table.
+–|spielen|hat gespielt|jouer|Die Kinder spielen im Garten.|Les enfants jouent dans le jardin.
+–|brauchen|hat gebraucht|avoir besoin de|Ich brauche Zeit.|J'ai besoin de temps.
+–|folgen|ist gefolgt|suivre / obéir|Folgen Sie mir bitte.|Suivez-moi, s'il vous plaît.
+–|lernen|hat gelernt|apprendre|Ich lerne Deutsch.|J'apprends l'allemand.
+–|bestehen|hat bestanden|exister / résister / réussir|Sie hat die Prüfung bestanden.|Elle a réussi l'examen.
+–|setzen|hat gesetzt · sich setzen : hat sich gesetzt|s'asseoir / mettre / fixer|Ich setze mich auf den Stuhl.|Je m'assieds sur la chaise.
+–|bekommen|hat bekommen|obtenir / recevoir|Ich bekomme ein Geschenk.|Je reçois un cadeau.
+–|beginnen|hat begonnen|commencer|Der Film beginnt um acht.|Le film commence à huit heures.
+–|erzählen|hat erzählt|raconter / dire|Er erzählt eine Geschichte.|Il raconte une histoire.
+–|versuchen|hat versucht|tenter / essayer|Ich versuche es noch einmal.|J'essaie encore une fois.
+–|schreiben|hat geschrieben|écrire|Ich schreibe eine E-Mail.|J'écris un e-mail.
+–|laufen|ist gelaufen|courir / aller / fonctionner|Der Motor läuft gut.|Le moteur tourne bien.
+–|erklären|hat erklärt|expliquer / déclarer / se déclarer|Kannst du mir das erklären?|Peux-tu m'expliquer cela ?
+–|entsprechen|hat entsprochen|correspondre à|Das entspricht meinen Erwartungen.|Cela correspond à mes attentes.
+–|sitzen|hat gesessen|être assis / se trouver / être situé|Ich sitze auf dem Stuhl.|Je suis assis sur la chaise.
+–|ziehen|hat gezogen|tirer|Bitte ziehen Sie die Tür.|Tirez la porte, s'il vous plaît.
+–|scheinen|hat geschienen|briller / paraître / sembler|Die Sonne scheint.|Le soleil brille.
+–|fallen|ist gefallen|tomber / baisser|Das Buch fällt auf den Boden.|Le livre tombe par terre.
+–|gehören|hat gehört|appartenir / faire partie de quelque chose|Das Buch gehört mir.|Ce livre m'appartient.
+–|entstehen|ist entstanden|provenir / résulter de quelque chose|Hier entsteht ein neues Haus.|Une nouvelle maison voit le jour ici.
+–|erhalten|hat erhalten|recevoir / obtenir|Ich habe Ihre Nachricht erhalten.|J'ai reçu votre message.
+–|treffen|hat getroffen|rencontrer|Ich treffe meine Freunde im Café.|Je retrouve mes amis au café.
+–|suchen|hat gesucht|chercher|Ich suche meine Brille.|Je cherche mes lunettes.
+–|legen|hat gelegt|mettre / poser / se coucher|Ich lege das Buch auf den Tisch.|Je pose le livre sur la table.
+–|vorstellen|hat vorgestellt · séparable : vor + stellen|présenter / se présenter / s'imaginer|Darf ich mich vorstellen?|Puis-je me présenter ?
+–|handeln|hat gehandelt|agir / faire / négocier / faire commerce|Wir müssen schnell handeln.|Nous devons agir vite.
+–|erreichen|hat erreicht|atteindre / arriver à|Wir erreichen den Zug gerade noch.|Nous attrapons le train de justesse.
+–|tragen|hat getragen|porter / porter un vêtement|Sie trägt einen roten Mantel.|Elle porte un manteau rouge.
+–|schaffen|hat geschafft|réussir / créer|Ich habe es geschafft!|J'ai réussi !
+–|lesen|hat gelesen|lire|Ich lese ein Buch.|Je lis un livre.
+–|verlieren|hat verloren|perdre|Ich habe meinen Schlüssel verloren.|J'ai perdu ma clé.
+–|darstellen|hat dargestellt · séparable : dar + stellen|représenter|Das Bild stellt eine Landschaft dar.|Le tableau représente un paysage.
+–|erkennen|hat erkannt|discerner / reconnaître|Ich erkenne ihn an der Stimme.|Je le reconnais à sa voix.
+–|entwickeln|hat entwickelt|développer / se développer|Die Firma entwickelt neue Produkte.|L'entreprise développe de nouveaux produits.
+–|reden|hat geredet|parler|Wir reden über die Arbeit.|Nous parlons du travail.
+–|aussehen|hat ausgesehen · séparable : aus + sehen|avoir l'air / ressembler|Du siehst müde aus.|Tu as l'air fatigué.
+–|erscheinen|ist erschienen|apparaître / paraître|Das Buch erscheint im Mai.|Le livre paraît en mai.
+–|bilden|hat gebildet|former / se former / instruire|Wir bilden einen Satz.|Nous formons une phrase.
+–|anfangen|hat angefangen · séparable : an + fangen|commencer|Der Film fängt um acht an.|Le film commence à huit heures.
+–|erwarten|hat erwartet|s'attendre à quelque chose|Ich erwarte einen Anruf.|J'attends un appel.
+–|betreffen|hat betroffen|concerner|Das betrifft uns alle.|Cela nous concerne tous.
+–|warten|hat gewartet|attendre|Ich warte auf den Bus.|J'attends le bus.
+–|vergehen|ist vergangen|passer / se passer|Die Zeit vergeht schnell.|Le temps passe vite.
+–|helfen|hat geholfen|aider|Kannst du mir helfen?|Peux-tu m'aider ?
+–|gewinnen|hat gewonnen|gagner|Wir haben das Spiel gewonnen.|Nous avons gagné le match.
+–|schließen|hat geschlossen|fermer|Bitte schließen Sie die Tür.|Fermez la porte, s'il vous plaît.
+–|fühlen|hat gefühlt|sentir / ressentir / se sentir|Ich fühle mich gut.|Je me sens bien.
+–|bieten|hat geboten|offrir|Das Hotel bietet viel Komfort.|L'hôtel offre beaucoup de confort.
+–|interessieren|hat interessiert|intéresser|Das interessiert mich.|Cela m'intéresse.
+–|erinnern|hat erinnert|rappeler quelque chose à quelqu'un / se souvenir|Ich erinnere mich an den Urlaub.|Je me souviens des vacances.
+–|ergeben|hat ergeben|rapporter un gain / résulter|Das ergibt keinen Sinn.|Cela n'a pas de sens.
+–|anbieten|hat angeboten · séparable : an + bieten|offrir|Darf ich Ihnen einen Kaffee anbieten?|Puis-je vous offrir un café ?
+–|studieren|hat studiert|étudier|Sie studiert Medizin.|Elle étudie la médecine.
+–|verbinden|hat verbunden|relier / connecter|Die Brücke verbindet zwei Städte.|Le pont relie deux villes.
+–|ansehen|hat angesehen · séparable : an + sehen|regarder / fixer du regard / examiner|Ich sehe mir den Film an.|Je regarde le film.
+–|fehlen|hat gefehlt|manquer de quelque chose|Mir fehlt die Zeit.|Le temps me manque.
+–|bedeuten|hat bedeutet|signifier / indiquer|Was bedeutet dieses Wort?|Que signifie ce mot ?
+–|vergleichen|hat verglichen|comparer|Wir vergleichen die Preise.|Nous comparons les prix.`}
+];
+const ART = ['der','die','das'];
+const W = [];
+THEMES.forEach(t => t.raw.trim().split('\n').forEach((line, i) => {
+  const [art, de, extra, fr, ex, exfr] = line.split('|');
+  W.push({id: t.id + '-' + i, theme: t.id, art, de, extra, fr, ex, exfr});
+}));
+const byTheme = id => W.filter(w => w.theme === id);
+const themeName = id => THEMES.find(t => t.id === id).name;
+const isNoun = w => ART.includes(w.art);
+const full = w => isNoun(w) ? w.art + ' ' + w.de : w.de;
+
+const PRON = ['ich','du','er / sie / es','wir','ihr','sie / Sie'];
+const CONJ = {
+  sein:['bin','bist','ist','sind','seid','sind'],
+  haben:['habe','hast','hat','haben','habt','haben'],
+  werden:['werde','wirst','wird','werden','werdet','werden'],
+  dürfen:['darf','darfst','darf','dürfen','dürft','dürfen'],
+  können:['kann','kannst','kann','können','könnt','können'],
+  mögen:['mag','magst','mag','mögen','mögt','mögen'],
+  wollen:['will','willst','will','wollen','wollt','wollen'],
+  müssen:['muss','musst','muss','müssen','müsst','müssen'],
+  sollen:['soll','sollst','soll','sollen','sollt','sollen'],
+  möchte:['möchte','möchtest','möchte','möchten','möchtet','möchten'],
+  sollte:['sollte','solltest','sollte','sollten','solltet','sollten'],
+  machen:['mache','machst','macht','machen','macht','machen'],
+  tun:['tue','tust','tut','tun','tut','tun']
+};
+const CL = {möchte:'möchte (Konjunktiv II de mögen)', sollte:'sollte (Konjunktiv II de sollen)'};
+function conjTable(keys){
+  const head = '<tr><th></th>' + keys.map(k => '<th>'+(CL[k]||k)+'</th>').join('') + '</tr>';
+  const rows = PRON.map((p,i) => '<tr><td>'+p+'</td>' + keys.map(k => '<td>'+CONJ[k][i]+'</td>').join('') + '</tr>').join('');
+  return '<div class="tbl"><table>'+head+rows+'</table></div>';
+}
+const GRAMMAR = [
+ {t:'1. Les articles : der, die, das', html:`
+  <p>Chaque nom allemand a un genre : masculin <span class="art der">der</span>, féminin <span class="art die">die</span> ou neutre <span class="art das">das</span>. Au pluriel, c'est toujours <span class="art die">die</span>.</p>
+  <p>Le genre ne se devine pas toujours. Apprenez chaque nom <b>avec son article</b>, comme si l'article faisait partie du mot.</p>
+  <div class="rule">Article indéfini : <b>ein</b> (masculin et neutre), <b>eine</b> (féminin). Pas de pluriel : on dit simplement <i>Brote</i>, « des pains ».</div>
+  <p class="de-ex">Der Tisch ist neu. Die Küche ist klein. Das Zimmer ist groß.</p>`},
+ {t:'2. Le verbe en deuxième position', html:`
+  <p>Dans une phrase simple, le verbe conjugué est toujours en <b>2<sup>e</sup> position</b>, même si la phrase commence par autre chose que le sujet. Dans ce cas, le sujet passe après le verbe.</p>
+  <div class="rule">Ich gehe heute ins Kino.<br>Heute <b>gehe</b> ich ins Kino.<br>Morgen <b>fahre</b> ich nach Berlin.</div>
+  <p>Pour une question sans mot interrogatif, le verbe passe en 1<sup>re</sup> position : <span class="de-ex">Kommst du heute?</span></p>`},
+ {t:'3. L\'accusatif : seul le masculin change', html:`
+  <p>Le complément d'objet direct se met à l'accusatif. Bonne nouvelle : seul le <b>masculin</b> change.</p>
+  <div class="tbl"><table>
+    <tr><th></th><th>Masculin</th><th>Féminin</th><th>Neutre</th></tr>
+    <tr><td>Nominatif (sujet)</td><td>der / ein</td><td>die / eine</td><td>das / ein</td></tr>
+    <tr><td>Accusatif (objet)</td><td><b>den / einen</b></td><td>die / eine</td><td>das / ein</td></tr>
+  </table></div>
+  <p class="de-ex">Ich habe einen Bruder. Ich sehe den Bahnhof. Ich kaufe das Brot.</p>`},
+ {t:'4. Les verbes modaux', html:`
+  <p>Avec <b>können</b> (pouvoir, savoir), <b>müssen</b> (devoir), <b>wollen</b> (vouloir) et <b>dürfen</b> (avoir le droit), le verbe modal est conjugué en 2<sup>e</sup> position et l'autre verbe part <b>à l'infinitif, en fin de phrase</b>.</p>
+  <div class="tbl"><table>
+    <tr><th></th><th>können</th><th>müssen</th><th>wollen</th></tr>
+    <tr><td>ich</td><td>kann</td><td>muss</td><td>will</td></tr>
+    <tr><td>du</td><td>kannst</td><td>musst</td><td>willst</td></tr>
+    <tr><td>er / sie / es</td><td>kann</td><td>muss</td><td>will</td></tr>
+    <tr><td>wir / sie / Sie</td><td>können</td><td>müssen</td><td>wollen</td></tr>
+  </table></div>
+  <p class="de-ex">Ich kann gut kochen. Wir müssen früh aufstehen.</p>`},
+ {t:'5. Le passé composé : Perfekt', html:`
+  <p>À l'oral, on parle au passé avec <b>haben</b> ou <b>sein</b> conjugué en 2<sup>e</sup> position, plus le <b>participe passé en fin de phrase</b>.</p>
+  <div class="rule"><b>haben</b> pour la plupart des verbes : Ich <b>habe</b> Brot <b>gekauft</b>.<br><b>sein</b> pour les verbes de mouvement et de changement d'état : Ich <b>bin</b> nach Berlin <b>gefahren</b>.</div>
+  <p>Participe des verbes réguliers : <i>ge-</i> + radical + <i>-t</i> (machen → gemacht). Les verbes irréguliers finissent en <i>-en</i> (trinken → getrunken). Les verbes de la liste « Verbes courants » indiquent leur Perfekt.</p>`},
+ {t:'6. weil : le verbe part à la fin', html:`
+  <p>Après <b>weil</b> (parce que) et <b>dass</b> (que), la proposition est subordonnée : le verbe conjugué va <b>tout à la fin</b>.</p>
+  <div class="rule">Ich bleibe zu Hause, weil es <b>regnet</b>.<br>Ich lerne Deutsch, weil ich in Berlin <b>arbeite</b>.</div>
+  <p>Avec un temps composé, le verbe conjugué se place après le participe : <span class="de-ex">…weil ich Brot gekauft habe.</span></p>`},
+ {t:'7. Wo ? Wohin ? Woher ? Les prépositions de lieu', html:`
+  <p>Neuf prépositions peuvent indiquer un lieu <b>ou</b> une direction : <b>an</b> (à, au bord de), <b>auf</b> (sur), <b>hinter</b> (derrière), <b>in</b> (dans), <b>neben</b> (à côté de), <b>über</b> (au-dessus de), <b>unter</b> (sous), <b>vor</b> (devant), <b>zwischen</b> (entre). C'est le <b>verbe</b>, pas la préposition, qui décide du cas.</p>
+  <div class="tbl"><table>
+    <tr><th>Question</th><th>Sens</th><th>Cas</th><th>Exemple</th></tr>
+    <tr><td><b>Wo ?</b> (où ?)</td><td>position, on ne bouge pas</td><td><b>Datif</b></td><td>Ich bin <b>in der</b> Küche.</td></tr>
+    <tr><td><b>Wohin ?</b> (vers où ?)</td><td>déplacement vers un lieu</td><td><b>Accusatif</b></td><td>Ich gehe <b>in die</b> Küche.</td></tr>
+    <tr><td><b>Woher ?</b> (d'où ?)</td><td>provenance</td><td>aus / von + datif</td><td>Ich komme <b>aus der</b> Küche.</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>Masc.</th><th>Fém.</th><th>Neutre</th><th>Pluriel</th></tr>
+    <tr><td>Wo ? (datif)</td><td>dem</td><td>der</td><td>dem</td><td>den (+ n au nom)</td></tr>
+    <tr><td>Wohin ? (accusatif)</td><td>den</td><td>die</td><td>das</td><td>die</td></tr>
+  </table></div>
+  <div class="rule">Contractions : in dem = <b>im</b>, an dem = <b>am</b>, in das = <b>ins</b>, an das = <b>ans</b>, auf das = <b>aufs</b>, zu dem = <b>zum</b>, zu der = <b>zur</b>, von dem = <b>vom</b>.</div>
+  <p>Beaucoup de verbes vont par paires : l'un décrit une position (Wo ?), l'autre l'action de placer (Wohin ?).</p>
+  <div class="tbl"><table>
+    <tr><th>Position (Wo ?, datif)</th><th>Action (Wohin ?, accusatif)</th></tr>
+    <tr><td>stehen : être debout</td><td>stellen : poser debout</td></tr>
+    <tr><td>liegen : être couché, posé à plat</td><td>legen : poser à plat</td></tr>
+    <tr><td>sitzen : être assis</td><td>sich setzen : s'asseoir</td></tr>
+    <tr><td>hängen : être accroché</td><td>hängen : accrocher</td></tr>
+  </table></div>
+  <p class="de-ex">Das Buch liegt auf dem Tisch. Ich lege das Buch auf den Tisch.</p>
+  <p>Hors de cette règle : <b>nach</b> devant une ville ou un pays sans article (nach Bali, nach Frankreich), <b>in</b> devant un pays avec article (in die Schweiz), <b>zu</b> devant une personne ou une institution (zum Arzt, zur Post), <b>nach Hause</b> pour rentrer, <b>zu Hause</b> pour être chez soi.</p>`},
+ {t:'8. sein, haben, werden : les trois verbes clés', html:`
+  <p><b>sein</b> (être) et <b>haben</b> (avoir) forment le Perfekt. <b>haben</b> pour la plupart des verbes : <span class="de-ex">Ich habe den Film gesehen.</span> <b>sein</b> pour les verbes de mouvement et de changement d'état : <span class="de-ex">Ich bin ins Kino gegangen.</span> Le Perfekt de sein se forme lui aussi avec sein : <i>ich bin gewesen</i> (en français : j'ai été).</p>
+  <p><b>werden</b> forme le futur : werden au présent + infinitif en fin de phrase. <span class="de-ex">Ich werde morgen kommen.</span></p>
+  <div class="rule">Passif : <b>werden</b> + participe = l'action est en cours. <b>sein</b> + participe = le résultat.<br>Das Bild wird gemalt : le tableau est en train d'être peint.<br>Das Bild ist gemalt : le tableau est peint, c'est terminé.</div>
+  ${conjTable(['sein','haben','werden'])}`},
+ {t:'9. Pouvoir, devoir, vouloir : les verbes modaux', html:`
+  <p>Comme en français, le verbe modal se combine avec un verbe à l'infinitif, qui part <b>en fin de phrase</b> : <span class="de-ex">Ich kann Deutsch sprechen.</span></p>
+  <div class="tbl"><table>
+    <tr><th>Verbe</th><th>Sens</th></tr>
+    <tr><td><b>dürfen</b></td><td>pouvoir, avoir le droit</td></tr>
+    <tr><td><b>können</b></td><td>pouvoir, être capable de</td></tr>
+    <tr><td><b>mögen</b></td><td>aimer, avoir envie de. Pour un souhait poli, on emploie möchte.</td></tr>
+    <tr><td><b>wollen</b></td><td>vouloir. Volonté plus forte que mögen, et plus courant dans la langue de tous les jours.</td></tr>
+    <tr><td><b>müssen</b></td><td>devoir, obligation absolue, sans alternative</td></tr>
+    <tr><td><b>sollen</b></td><td>devoir, ordre ou conseil, avec des alternatives possibles</td></tr>
+  </table></div>
+  ${conjTable(['dürfen','können','mögen'])}
+  ${conjTable(['wollen','müssen','sollen'])}
+  <div class="rule">Konjunktiv II (l'équivalent du conditionnel) : <b>Ich möchte Deutsch lernen</b> = Je voudrais apprendre l'allemand. <b>Du solltest wissen</b> = Tu devrais savoir.</div>
+  ${conjTable(['möchte','sollte'])}`},
+ {t:'10. Faire : machen ou tun ?', html:`
+  <p>Les deux verbes se traduisent par « faire » et s'emploient le plus souvent l'un pour l'autre. Quelques expressions figées n'acceptent que <b>tun</b> : <span class="de-ex">Man tut, was man kann.</span> (On fait ce qu'on peut.)</p>
+  <div class="tbl"><table>
+    <tr><th>machen</th><th>tun</th></tr>
+    <tr><td>faire, fabriquer, produire, provoquer, causer, mettre en ordre, réparer, coûter</td><td>faire, fabriquer, travailler, accomplir, mettre, déposer, fonctionner</td></tr>
+  </table></div>
+  ${conjTable(['machen','tun'])}`},
+ {t:'11. « Aller à… » : in, zu, auf, an, nach', html:`
+  <p>Quatre constructions, selon le type de lieu :</p>
+  <div class="tbl"><table>
+    <tr><th>Construction</th><th>Quand l'employer</th><th>Exemples</th></tr>
+    <tr><td><b>in + accusatif</b></td><td>lieu fermé dans lequel on entre : bâtiment, pièce</td><td>in die Schule, ins Büro, in die Apotheke, in die Berge, ins Bett</td></tr>
+    <tr><td><b>zu + datif</b></td><td>but, direction, institution ou personne</td><td>zum Bahnhof, zur Arbeit, zur Bank, zum Arzt</td></tr>
+    <tr><td><b>auf + accusatif</b></td><td>lieu ouvert, sur lequel on monte ou que l'on rejoint</td><td>auf den Platz, auf die Straße, auf den Turm, auf das Dach</td></tr>
+    <tr><td><b>an + accusatif</b></td><td>lieu ouvert dont on s'approche sans y entrer</td><td>ans Meer, an den Strand, an den Tisch, an die Wand</td></tr>
+  </table></div>
+  <div class="rule">Rentrer chez soi : <b>nach Hause</b>. Être chez soi : <b>zu Hause</b>.</div>
+  <p>Une fois sur place, les mêmes lieux se mettent au datif : <span class="de-ex">Wir sind in der Schule. Wir sind am Meer.</span></p>`},
+ {t:'12. Prépositions à un seul cas', html:`
+  <p>Ces prépositions ne changent jamais de cas, quel que soit le verbe.</p>
+  <div class="rule">Datif : <b>aus, außer, bei, mit, nach, seit, von, zu</b>, plus dank, gegenüber, zufolge. La première liste se récite d'une traite, pour la savoir par cœur.<br>Accusatif : <b>durch, für, gegen, ohne, um</b>, plus entlang.</div>
+  <div class="tbl"><table>
+    <tr><th>Datif</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td>aus</td><td>de (provenance)</td><td>Ich komme aus einem Land in Südeuropa.</td></tr>
+    <tr><td>außer</td><td>à l'exception de</td><td>Außer meinem Bruder kommen alle.</td></tr>
+    <tr><td>bei</td><td>chez</td><td>Paul wohnt bei seinen Eltern.</td></tr>
+    <tr><td>dank</td><td>grâce à</td><td>Dank meinem Freund habe ich mein Haus bauen können.</td></tr>
+    <tr><td>mit</td><td>avec</td><td>Mit deiner Tasche kannst du nicht laufen.</td></tr>
+    <tr><td>nach</td><td>après</td><td>Nach dem Essen dürfen wir in den Garten gehen.</td></tr>
+    <tr><td>seit</td><td>depuis</td><td>Seit dem Kriegsende können die Leute das Leben genießen.</td></tr>
+    <tr><td>von</td><td>de</td><td>Ich habe von meinem Bruder ein Geschenk bekommen.</td></tr>
+    <tr><td>zu</td><td>à, chez</td><td>Morgen muss ich zum Arzt gehen.</td></tr>
+    <tr><td>gegenüber</td><td>envers, ou en face de</td><td>Gegenüber der Apotheke gibt es ein Café.</td></tr>
+    <tr><td>zufolge</td><td>d'après</td><td>Den neuesten Informationen zufolge ist es erlaubt, ins Ausland zu reisen.</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Accusatif</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td>durch</td><td>à travers</td><td>Durch den Gang kann man schwer gehen.</td></tr>
+    <tr><td>entlang</td><td>le long de</td><td>Den Fluss entlang kann man Häuser und Schiffe beobachten.</td></tr>
+    <tr><td>für</td><td>pour</td><td>Für meinen Freund mache ich das Unmögliche.</td></tr>
+    <tr><td>gegen</td><td>contre</td><td>Gegen die Tür habe ich meine Tasche gestellt.</td></tr>
+    <tr><td>ohne</td><td>sans</td><td>Ohne mein Buch kann ich mich nicht ausruhen.</td></tr>
+    <tr><td>um</td><td>autour de</td><td>Um das Haus meiner Eltern sind viele Blumen gewachsen.</td></tr>
+  </table></div>
+  <p class="meta">Le polycopié ajoute <b>bis</b> (jusqu'à) à la liste des 9 prépositions de lieu. Il ne fait pas partie du groupe : il s'emploie souvent sans article (bis Berlin, bis morgen).</p>`},
+ {t:'13. und, oder, aber, sondern, denn', html:`
+  <p>Ces cinq mots relient deux phrases sans changer l'ordre des mots : le sujet puis le verbe restent à leur place habituelle. Le polycopié les range avec les prépositions, mais ce sont des conjonctions de coordination.</p>
+  <div class="tbl"><table>
+    <tr><th>Mot</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td>und</td><td>et</td><td>Ich will ein Auto kaufen, und wir können in die Ferien fahren.</td></tr>
+    <tr><td>oder</td><td>ou</td><td>Willst du ins Kino oder ins Theater fahren?</td></tr>
+    <tr><td>aber</td><td>mais</td><td>Ich bestelle einen Kaffee, aber ich will ihn nicht trinken.</td></tr>
+    <tr><td>sondern</td><td>mais (après une négation)</td><td>Ich will keinen Kaffee, sondern einen Tee bestellen.</td></tr>
+    <tr><td>denn</td><td>car</td><td>Ich will ein Auto kaufen, denn ich muss jeden Tag ins Büro fahren.</td></tr>
+  </table></div>
+  <div class="rule"><b>nicht / kein … sondern</b> : Ich fahre nicht nach Deutschland, sondern nach Frankreich.</div>`}
+];
+
+const GQ = [
+ ['Ich habe ___ Bruder.',['ein','einen','eine'],'einen','Bruder est masculin et complément d\'objet : à l\'accusatif, ein devient einen.'],
+ ['Ich sehe ___ Bahnhof.',['der','den','dem'],'den','Bahnhof est masculin à l\'accusatif : der devient den.'],
+ ['Heute ___ ich ins Kino.',['gehe','gehst','gehen'],'gehe','Le verbe reste en 2e position, le sujet ich vient après. Avec ich : gehe.'],
+ ['Ich ___ gut Deutsch sprechen.',['kann','können','könnt'],'kann','Avec ich, können devient kann. Sprechen reste à l\'infinitif.'],
+ ['Gestern ___ ich Brot gekauft.',['habe','bin','hat'],'habe','Kaufen forme son Perfekt avec haben : ich habe gekauft.'],
+ ['Wir ___ nach Berlin gefahren.',['haben','sind','seid'],'sind','Fahren (mouvement) forme son Perfekt avec sein : wir sind gefahren.'],
+ ['Ich bleibe zu Hause, weil ___.',['es regnet','regnet es','es regnen'],'es regnet','Après weil, le verbe conjugué part à la fin : es regnet.'],
+ ['___ Zimmer ist klein.',['Der','Die','Das'],'Das','Zimmer est neutre : das Zimmer.'],
+ ['Ich kaufe ___ Apfel.',['einen','ein','eine'],'einen','Apfel est masculin à l\'accusatif : einen Apfel.'],
+ ['Er ___ Deutsch.',['spricht','sprechst','sprechen'],'spricht','Sprechen change de voyelle (e devient i) à la 3e personne : er spricht.']
+];
+
+const PQ = [
+ ['___ meiner Kindheit träumte ich davon, Europa zu bereisen.',['Mit','Aus','Seit'],'Seit','seit + datif : depuis (seit meiner Kindheit).'],
+ ['Ich komme ___ den USA.',['bei','aus','seit'],'aus','aus + datif : provenance (aus den USA).'],
+ ['Ich startete meine Reise nur ___ einem Koffer.',['mit','aus','zu'],'mit','mit + datif : avec.'],
+ ['Meine erste Etappe war ___ Paris.',['in','nach','zu'],'nach','nach + ville sans article : direction (nach Paris).'],
+ ['___ meiner Ankunft beeindruckte mich die Architektur.',['Bei','Aus','Mit'],'Bei','bei + datif : à (bei meiner Ankunft = à mon arrivée).'],
+ ['Ich spazierte stundenlang ___ die engen Straßen.',['gegen','für','durch'],'durch','durch + accusatif : à travers.'],
+ ['Ich probierte Gerichte ___ einen Gedanken an Kalorien.',['für','ohne','durch'],'ohne','ohne + accusatif : sans.'],
+ ['___ ein paar Tagen reiste ich weiter nach Italien.',['Von','Aus','Nach'],'Nach','nach + datif : après (nach ein paar Tagen).'],
+ ['Ich übernachtete ___ einer Familie auf dem Land.',['bei','aus','mit'],'bei','bei + datif : chez.'],
+ ['Auch ein Besuch ___ Rom wollte ich machen.',['in','zu','mit'],'in','Un séjour dans une ville : in Rom.'],
+ ['Ich war begeistert ___ seiner Schönheit.',['von','aus','nach'],'von','begeistert von + datif : enthousiasmé par.'],
+ ['___ Italien flog ich nach Deutschland.',['Zu','Von','Mit'],'Von','von + datif : de (point de départ).'],
+ ['Ich wanderte ___ die Wälder der bayerischen Alpen.',['für','ohne','durch'],'durch','durch + accusatif : à travers.'],
+ ['___ meine Kamera hätte ich die Ausblicke nicht festhalten können.',['Für','Ohne','Durch'],'Ohne','ohne + accusatif : sans.'],
+ ['___ Ende meiner Reise verbrachte ich einige Tage in Amsterdam.',['Gegen','Ohne','Durch'],'Gegen','gegen + accusatif : vers (gegen Ende = vers la fin).'],
+ ['Ich verbrachte einige Tage ___ Freunden in Amsterdam.',['bei','von','aus'],'bei','bei + datif : chez.'],
+ ['Meine Freunde zeigten mir die Stadt ___ dem Fahrrad.',['mit','von','zu'],'mit','mit + datif : avec, en (moyen de transport).'],
+ ['Das war eine ganz neue Art des Reisens ___ mich.',['gegen','ohne','für'],'für','für + accusatif : pour.'],
+ ['Jetzt, ___ meiner Rückkehr, denke ich oft an die Erinnerungen.',['nach','von','zu'],'nach','nach + datif : après.'],
+ ['Diese Reise war nicht nur ein Abenteuer, ___ auch eine Lektion.',['aber','sondern'],'sondern','nicht nur …, sondern auch : non seulement …, mais aussi.'],
+ ['Ich will keinen Kaffee, ___ einen Tee bestellen.',['sondern','aber','denn'],'sondern','sondern suit une négation (keinen) : « mais ».'],
+ ['Ich will ein Auto kaufen, ___ ich muss jeden Tag ins Büro fahren.',['denn','und','oder'],'denn','denn : car. L\'ordre des mots ne change pas (ich muss).'],
+ ['Ich bestelle einen Kaffee, ___ ich will ihn nicht trinken.',['aber','sondern','denn'],'aber','aber : mais, quand aucune négation ne précède.'],
+ ['Willst du heute ins Kino, ___ ins Theater fahren?',['oder','und','denn'],'oder','oder : ou.'],
+ ['Ich lerne kein Deutsch, ___ Japanisch.',['sondern','aber','denn'],'sondern','kein … sondern : pas … mais.'],
+ ['Paul wohnt ___ seinen Eltern.',['bei','mit','für'],'bei','bei + datif : chez.'],
+ ['Morgen muss ich ___ Arzt gehen.',['zum','ins','durchs'],'zum','zu + datif (zum = zu dem) : on va chez une personne.'],
+ ['___ dem Essen dürfen wir in den Garten gehen.',['Nach','Für','Ohne'],'Nach','nach + datif : après.'],
+ ['___ meinen Freund mache ich das Unmögliche.',['Für','Mit','Bei'],'Für','für + accusatif : pour.'],
+ ['Den Fluss ___ kann man Häuser und Schiffe beobachten.',['entlang','durch','um'],'entlang','entlang + accusatif, placé après le nom : le long de.'],
+ ['___ das Haus meiner Eltern sind viele Blumen gewachsen.',['Um','Aus','Seit'],'Um','um + accusatif : autour de.'],
+ ['Ich habe ___ meinem Bruder ein Geschenk bekommen.',['von','für','um'],'von','von + datif : de (de la part de).'],
+ ['___ meinem Freund habe ich mein Haus bauen können.',['Dank','Ohne','Gegen'],'Dank','dank + datif : grâce à.']
+];
+
+/* ---------- Utilitaires ---------- */
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const k in (props || {})){
+    const v = props[k];
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat(Infinity)){
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  return e;
+}
+const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick = (a,n) => shuffle(a.slice()).slice(0,n);
+const day = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000)/864e5); };
+const artChip = a => ART.includes(a) ? h('span',{class:'art '+a}, a) : null;
+const deSpan = w => [artChip(w.art), w.de];
+const hashStr = s => { let x = 5381; for (let i=0;i<s.length;i++) x = ((x<<5)+x+s.charCodeAt(i))|0; return (x>>>0).toString(36); };
+
+let S = {cards:{}, best:{}, errs:{wo:0,wohin:0,woher:0}, days:[], mine:[], resetAt:0, theme:'all', dir:'fr-de', imm:0, hideText:false};
+try { const raw = localStorage.getItem('deutschkurs-v1'); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+if (!S.cards || typeof S.cards!=='object') S.cards = {};
+if (!S.best || typeof S.best!=='object') S.best = {};
+if (!S.errs || typeof S.errs!=='object') S.errs = {wo:0,wohin:0,woher:0};
+if (!Array.isArray(S.days)) S.days = [];
+if (!Array.isArray(S.mine)) S.mine = [];
+Object.keys(S.cards).forEach(k => { const c = S.cards[k]; if (!c || typeof c!=='object') delete S.cards[k]; else if (!c.u) c.u = 1; });
+let dbRef = null, syncState = 'off', pushTimer = null, pushing = false, syncAt = 0;
+function saveLocal(){ try { localStorage.setItem('deutschkurs-v1', JSON.stringify(S)); } catch(e){} }
+function save(){ saveLocal(); schedulePush(); }
+
+/* ---------- Langue de l'interface (immersion progressive) ---------- */
+const IMM = ['Français','Bilingue','Deutsch'];
+const UI = {
+ tab_jour:["Aujourd'hui","Heute"], tab_lecons:["Leçons","Lektionen"], tab_cartes:["Cartes","Karten"], tab_lieux:["Wo / Wohin","Wo / Wohin"],
+ tab_ecoute:["Écoute","Hören"], tab_parler:["Parler","Sprechen"], tab_quiz:["Quiz","Quiz"], tab_ecrire:["Écrire","Schreiben"], tab_prog:["Progression","Fortschritt"],
+ imm:["Immersion","Immersion"],
+ check:["Vérifier","Prüfen"], next:["Suivant","Weiter"], finish:["Terminer","Fertig"], again:["Nouvelle série","Neue Runde"],
+ flip:["Retourner","Umdrehen"], dontknow:["Je ne sais pas","Weiß ich nicht"],
+ g0:["Raté","Falsch"], g1:["Difficile","Schwer"], g2:["Facile","Leicht"], grade_q:["Comment était-ce ?","Wie war es?"],
+ right:["Correct.","Richtig."], almost:["Presque.","Fast."], wrong:["Pas tout à fait.","Nicht ganz."],
+ expected:["Réponse attendue","Erwartet"], yours:["Vous avez écrit","Du hast geschrieben"],
+ note_art:["Il manque l'article.","Der Artikel fehlt."], note_cap:["Les noms prennent une majuscule.","Nomen schreibt man groß."],
+ your_answer:["Votre réponse","Deine Antwort"],
+ sess_done:["Série terminée","Runde beendet"], nothing:["Rien à réviser","Nichts zu wiederholen"], left:["restantes","übrig"],
+ retry_note:["Cette phrase reviendra dans la série.","Dieser Satz kommt noch einmal."],
+ m_typed:["FR → DE (taper)","FR → DE (tippen)"], m_cloze:["Phrases à trous","Lückentext"], m_flip:["DE → FR (retourner)","DE → FR (umdrehen)"],
+ all_themes:["Tous les thèmes","Alle Themen"],
+ ph_noun:["article + mot (ex. : der Tisch)","Artikel + Wort (z. B. der Tisch)"], ph_word:["le mot ou la phrase en allemand","das deutsche Wort oder der Satz"], ph_cloze:["le mot qui manque","das fehlende Wort"],
+ verb_hint:["Verbe","Verb"],
+ q_which:["Quelle est la question ?","Welche Frage?"], pos:["position","Position"], dir:["direction","Richtung"], prov:["provenance","Herkunft"],
+ good_q:["Bonne question","Gute Frage"], other_q:["Ici, la question était plutôt","Hier war die Frage eher"], also:["Aussi accepté","Auch richtig"],
+ ph_prep:["préposition + article (ex. : in der, im)","Präposition + Artikel (z. B. in der, im)"], ph_art:["article seul (ex. : der)","nur der Artikel (z. B. der)"], ph_nach:["nach, zu…","nach, zu…"],
+ listen:["Écouter","Anhören"], slow:["Lent","Langsam"], show_text:["Voir le texte","Text zeigen"], hide_text:["Masquer le texte","Text verbergen"],
+ dict_tag:["Dictée","Diktat"], dict_ins:["Écoutez la phrase, puis écrivez-la. Vous pouvez la réécouter, plus lentement aussi.","Hör dir den Satz an und schreib ihn auf. Du kannst ihn noch einmal hören, auch langsamer."],
+ dict_ph:["la phrase entendue","der gehörte Satz"], heard:["Entendu","Gehört"], oral_form:["Forme orale","Gesprochene Form"], std_form:["Forme écrite standard","Standardform"],
+ sh_tag:["Shadowing","Shadowing"], sh_ins:["Écoutez, puis répétez à voix haute en imitant le rythme et les liaisons. Ne lisez pas : essayez de redire la phrase presque en même temps que l'audio.","Hör zu und sprich laut nach. Ahme Rhythmus und Betonung nach."],
+ repeat_mic:["Je répète","Ich spreche nach"], stop:["Arrêter","Stopp"], recognized:["Reconnu","Erkannt"],
+ dial_tag:["Dialogue","Dialog"], dial_ins:["Écoutez le dialogue deux fois sans lire, puis répondez aux questions.","Hör den Dialog zweimal ohne Text und beantworte dann die Fragen."],
+ to_questions:["Passer aux questions","Zu den Fragen"], question:["Question","Frage"], score:["Score","Ergebnis"], transcript:["Transcription","Transkript"], standard:["Forme standard","Standard"],
+ no_audio:["L'audio n'est pas disponible dans cette vue. Essayez dans Chrome ou dans l'application de bureau Claude.","Audio ist in dieser Ansicht nicht verfügbar. Probier Chrome oder die Claude-Desktop-App."],
+ ec_intro:["Votre blocage, c'est l'allemand parlé vite et familier. Ici, tout se fait à l'oreille : dictées, puis dialogues de la vie quotidienne avec des formes orales (nich, haste, ham wa…).","Dein Problem ist schnelles, umgangssprachliches Deutsch. Hier trainierst du das Hören: Diktate und Alltagsdialoge mit gesprochenen Formen (nich, haste, ham wa…)."],
+ ec_oral:["Formes orales à connaître","Gesprochene Formen"], ec_dict:["Dictées","Diktate"], ec_dial:["Dialogues","Dialoge"],
+ rp_na:["Le jeu de rôle demande la fonction « Claude » de la page, indisponible dans cette vue.","Das Rollenspiel braucht die Claude-Funktion der Seite, die in dieser Ansicht fehlt."],
+ rp_intro:["Dialoguez en allemand avec Claude. Il ne vous corrige pas pendant la conversation : la correction arrive à la fin, ou l'aide en français sur demande.","Sprich auf Deutsch mit Claude. Korrektur gibt es erst am Ende, Hilfe auf Französisch auf Wunsch."],
+ rp_start:["Commencer la scène","Szene starten"], rp_send:["Envoyer","Senden"], rp_help:["Aide en français","Hilfe auf Französisch"], rp_end:["Terminer et corriger","Beenden und korrigieren"], rp_new:["Nouvelle scène","Neue Szene"],
+ rp_ph:["Votre réponse en allemand…","Deine Antwort auf Deutsch…"], rp_auto:["Lire les répliques à voix haute","Antworten vorlesen"], rp_add:["Ajouter au shadowing","Zum Shadowing"], rp_added:["Ajoutée","Hinzugefügt"],
+ new_tag:["Nouveau","Neu"], mic:["Parler","Sprechen"], mic_stop:["Terminer","Fertig"], mic_na:["Micro indisponible : répétez à voix haute, puis évaluez-vous.","Mikro nicht verfügbar: sprich laut nach und bewerte dich selbst."],
+ said:["J'ai répété à voix haute","Ich habe laut nachgesprochen"], none_heard:["Rien n'a été reconnu.","Nichts erkannt."], rp_busy:["écrit…","schreibt …"], rp_err:["La réponse a échoué. Réessayez.","Die Antwort ist fehlgeschlagen. Versuch es noch einmal."],
+ back:["Retour","Zurück"], again_dial:["Réécouter","Nochmal hören"],
+ rp_scene:["Scène","Szene"], rp_fix:["Correction","Korrektur"], rp_phr:["Phrases à répéter","Sätze zum Nachsprechen"],
+ sess_title:["Session du matin","Morgenrunde"], sess_start:["Commencer la session","Runde starten"], sess_more:["Session supplémentaire","Zusatzrunde"],
+ streak:["Série","Serie"], days:["jours","Tage"], today_done:["Session du jour terminée","Heutige Runde erledigt"], due_cards:["cartes à réviser","Karten fällig"],
+ jour_intro:["Dix minutes, tous les jours. La session mélange volontairement vocabulaire, grammaire, écoute et oral : c'est plus efficace qu'un thème à la fois.","Zehn Minuten, jeden Tag. Die Runde mischt Wortschatz, Grammatik, Hören und Sprechen."],
+ replay:["Rejouer","Nochmal"], other_quiz:["Autre quiz","Anderes Quiz"], result:["Voir le résultat","Ergebnis"]
+};
+function t(k){ const e = UI[k]; if (!e) return k; return S.imm===0 ? e[0] : (S.imm===1 ? e[1]+' ('+e[0]+')' : e[1]); }
+function tl(k){ const e = UI[k]; return e ? (S.imm===0 ? e[0] : e[1]) : k; }
+
+/* ---------- Audio (voix de Claude, ou voix du navigateur si la page n'en dispose pas) ---------- */
+let tts = null, smp = null, dic = null, dictDe = true, ttsOff = false;
+const synth = (typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') ? speechSynthesis : null;
+const audioOK = () => !ttsOff && !!(tts || synth);
+function synthSay(text, o){
+  return new Promise(res => { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = o.rate || 1; if (o.pitch) u.pitch = o.pitch; u.onend = u.onerror = () => res(); synth.speak(u); } catch(e){ res(); } });
+}
+function say(text, o){
+  o = o || {};
+  if (tts) return tts.speak(text, {language:'de', rate:o.rate||1, voice:o.voice}).catch(e => { if (e && e.code==='not_granted') ttsOff = true; });
+  if (synth){ try { synth.cancel(); } catch(e){} return synthSay(text, o); }
+  return Promise.resolve();
+}
+async function sayLines(lines, o){
+  o = o || {};
+  if (tts) return tts.speak(lines.map(l => ({text:l.text, voice:l.voice, language:'de'})), {rate:o.rate||1}).catch(e => { if (e && e.code==='not_granted') ttsOff = true; });
+  if (synth){ try { synth.cancel(); } catch(e){} for (const l of lines) await synthSay(l.text, {rate:o.rate, pitch:l.voice==='airy'?1.3:0.9}); }
+}
+function stopSay(){ try { if (tts) tts.stop().catch(()=>{}); else if (synth) synth.cancel(); } catch(e){} }
+const SPK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function speakBtn(text, rate){
+  if (!audioOK()) return null;
+  const b = h('button',{class:'spk',type:'button','aria-label':'Écouter : '+text,onclick:ev=>{ev.stopPropagation(); say(text,{rate});}});
+  b.innerHTML = SPK_SVG;
+  return b;
+}
+const cleanups = [];
+const addCleanup = f => cleanups.push(f);
+function runCleanups(){ while (cleanups.length){ try { cleanups.pop()(); } catch(e){} } }
+
+/* ---------- Comparaison de réponses ---------- */
+const normDe = s => String(s||'').toLowerCase().replace(/['’`´]/g,'').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let p = Array.from({length:n+1}, (_,j) => j);
+  for (let i=1;i<=m;i++){ const c = [i]; for (let j=1;j<=n;j++) c[j] = Math.min(p[j]+1, c[j-1]+1, p[j-1]+(a[i-1]===b[j-1]?0:1)); p = c; }
+  return p[n];
+}
+function judge(typed, targets){
+  const n = normDe(typed); let d = 99, len = 1;
+  targets.forEach(x => { const nt = normDe(x); const v = lev(n, nt); if (v < d){ d = v; len = nt.length; } });
+  return {lvl: d===0 ? 2 : (d <= Math.max(1, Math.floor(len*0.12)) ? 1 : 0), d};
+}
+function toks(s){ return String(s||'').split(/\s+/).filter(Boolean).map(x => ({raw:x, n:normDe(x).replace(/\s+/g,'')})).filter(x => x.n); }
+function align(exp, got){
+  const m = exp.length, n = got.length;
+  const L = Array.from({length:m+1}, () => new Array(n+1).fill(0));
+  for (let i=m-1;i>=0;i--) for (let j=n-1;j>=0;j--) L[i][j] = exp[i].n===got[j].n ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
+  const expOk = new Array(m).fill(false), gotOk = new Array(n).fill(false);
+  let i = 0, j = 0;
+  while (i<m && j<n){ if (exp[i].n===got[j].n){ expOk[i] = gotOk[j] = true; i++; j++; } else if (L[i+1][j] >= L[i][j+1]) i++; else j++; }
+  return {expOk, gotOk, errors: Math.max(m - L[0][0], n - L[0][0])};
+}
+const dueFirst = arr => {
+  const t0 = day();
+  const isDue = x => { const c = S.cards[x.id]; return !c || c.due <= t0; };
+  return shuffle(arr.filter(isDue)).concat(shuffle(arr.filter(x => !isDue(x))));
+};
+
+/* ---------- Synchronisation entre appareils ---------- */
+function payload(){ return {v:1, u:Date.now(), resetAt:S.resetAt||0, cards:S.cards, best:S.best, errs:S.errs, days:S.days, mine:S.mine}; }
+function mergeIn(r){
+  if (!r || typeof r!=='object') return false;
+  let ch = false;
+  if ((r.resetAt||0) > (S.resetAt||0)){ S.cards = {}; S.best = {}; S.errs = {wo:0,wohin:0,woher:0}; S.days = []; S.mine = []; S.resetAt = r.resetAt; ch = true; }
+  const ra = S.resetAt || 0;
+  if (r.cards) for (const id in r.cards){
+    const a = r.cards[id], b = S.cards[id];
+    if (a && typeof a==='object' && (a.u||0) >= ra && (!b || (a.u||0) > (b.u||0))){ S.cards[id] = {box:a.box|0, due:a.due|0, u:a.u||0}; ch = true; }
+  }
+  if (r.best) for (const k in r.best){ if ((r.best[k]||0) > (S.best[k]||0)){ S.best[k] = r.best[k]; ch = true; } }
+  if (r.errs) for (const k in r.errs){ if ((r.errs[k]||0) > (S.errs[k]||0)){ S.errs[k] = r.errs[k]; ch = true; } }
+  if (Array.isArray(r.days)) r.days.forEach(d => { if (typeof d==='number' && !S.days.includes(d)){ S.days.push(d); ch = true; } });
+  if (Array.isArray(r.mine)) r.mine.forEach(m => { if (typeof m==='string' && !S.mine.includes(m) && S.mine.length < 60){ S.mine.push(m); ch = true; } });
+  return ch;
+}
+function isAhead(r){
+  if ((S.resetAt||0) > (r.resetAt||0)) return true;
+  for (const id in S.cards) if ((S.cards[id].u||0) > (((r.cards||{})[id]||{}).u||0)) return true;
+  for (const k in S.best) if ((S.best[k]||0) > ((r.best||{})[k]||0)) return true;
+  for (const d of S.days) if (!(r.days||[]).includes(d)) return true;
+  for (const m of S.mine) if (!(r.mine||[]).includes(m)) return true;
+  return false;
+}
+function schedulePush(){ if (!dbRef) return; clearTimeout(pushTimer); pushTimer = setTimeout(doPush, 2500); }
+async function doPush(){
+  if (!dbRef) return;
+  if (pushing){ schedulePush(); return; }
+  pushing = true;
+  try { await dbRef.set(payload()); syncState = 'ok'; syncAt = Date.now(); } catch(e){ syncState = 'error'; }
+  pushing = false;
+}
+async function initSync(){
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    dbRef = db.doc('data/users/'+id+'/progress');
+    syncState = 'wait';
+    const timer = setTimeout(() => { if (syncState==='wait') syncState = 'slow'; }, 10000);
+    dbRef.onSnapshot(snap => {
+      clearTimeout(timer);
+      const r = snap.exists ? snap.data() : null;
+      if (r && (r.resetAt||0) >= (S.resetAt||0) && mergeIn(r)){ saveLocal(); refreshIfIdle(); }
+      if (snap.metadata.fromCache) return;
+      syncState = 'ok'; syncAt = syncAt || Date.now();
+      const hasData = Object.keys(S.cards).length > 0 || S.days.length > 0 || S.mine.length > 0 || (S.resetAt||0) > 0;
+      if (!snap.metadata.hasPendingWrites && hasData && (!r || isAhead(r))) schedulePush();
+    }, () => { clearTimeout(timer); syncState = 'error'; });
+  } catch(e){ syncState = 'off'; }
+}
+function refreshIfIdle(){
+  const tb = curTab();
+  if ((tb==='jour' && !SES.jour) || tb==='progression'){ const a = document.activeElement; if (!a || !['INPUT','TEXTAREA','SELECT'].includes(a.tagName)) render(); }
+}
+function exportCode(){ try { return btoa(unescape(encodeURIComponent(JSON.stringify(payload())))); } catch(e){ return ''; } }
+function importCode(code){
+  try {
+    const r = JSON.parse(decodeURIComponent(escape(atob(String(code).trim()))));
+    if (!r || typeof r!=='object' || !r.cards) return 'bad';
+    const ch = mergeIn(r); saveLocal(); schedulePush();
+    return ch ? 'ok' : 'same';
+  } catch(e){ return 'bad'; }
+}
+
+/* ---------- Navigation ---------- */
+const TABS = [['jour','tab_jour'],['lecons','tab_lecons'],['cartes','tab_cartes'],['lieux','tab_lieux'],['ecoute','tab_ecoute'],['parler','tab_parler'],['quiz','tab_quiz'],['ecrire','tab_ecrire'],['progression','tab_prog']];
+const view = document.getElementById('view');
+function curTab(){ const x = location.hash.slice(1); return TABS.some(tb => tb[0]===x) ? x : 'jour'; }
+function viewFor(tab){ return ({jour:viewJour, lecons:viewLessons, cartes:viewCards, lieux:viewLieux, ecoute:viewEcoute, parler:viewParler, quiz:viewQuiz, ecrire:viewWrite, progression:viewProgress})[tab]; }
+function render(){
+  runCleanups(); stopSay();
+  const tab = curTab();
+  document.getElementById('tabs').replaceChildren(...TABS.map(([id,k]) => h('a',{href:'#'+id,'aria-current':id===tab?'page':null}, tl(k))));
+  const sel = h('select',{id:'imm-sel',onchange:e=>{S.imm=+e.target.value; save(); render();}}, IMM.map((n,i) => h('option',{value:String(i)}, n)));
+  sel.value = String(S.imm);
+  document.getElementById('settings').replaceChildren(h('label',{for:'imm-sel'}, tl('imm')+' :'), sel);
+  view.replaceChildren();
+  viewFor(tab)(view);
+}
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
+
+/* ---------- Leçons ---------- */
+function viewLessons(root){
+  root.append(
+    h('div',{class:'legend'}, 'Couleurs des articles :', h('span',{class:'art der'},'der'), 'masculin', h('span',{class:'art die'},'die'), 'féminin', h('span',{class:'art das'},'das'), 'neutre'),
+    h('h2',null,'Vocabulaire par thème')
+  );
+  THEMES.forEach((t,i) => {
+    const ws = byTheme(t.id);
+    const d = h('details',{class:'theme'}, h('summary',null, h('span',null,t.name, h('span',{class:'count'}, ws.length+(CHUNK.has(t.id)?' expressions':' mots')))),
+      h('div',{class:'words'}, ws.map(w => h('div',{class:'word'},
+        h('div',{class:'de'}, deSpan(w), speakBtn(full(w)), w.extra!=='–' && h('span',{class:'extra'}, t.extra+' : '+w.extra)),
+        h('div',{class:'fr'}, w.fr),
+        h('div',{class:'ex'}, h('em',null,w.ex), '  ·  ', w.exfr)
+      ))));
+    if (i===0) d.open = true;
+    root.append(d);
+  });
+  const tb = h('div',{class:'text-box'});
+  tb.innerHTML = `
+    <h3>Freitag, den 3. Juli 2026</h3>
+    <p><b>Jérôme :</b> Ich sitze am Computer im Wohnzimmer (<i>salon</i>). Auf dem Schreibtisch stehen viele Objekte. Eine Wasserflasche steht zwischen der Lampe und einem Buch. Meine Brillen (<i>lunettes</i>) liegen vor der Lampe. Ein Heft (<i>cahier</i>) liegt zwischen einem Bild und dem Buch.</p>
+    <p>In meiner Wohnung habe ich verschiedene Möbel. Der Fernseher (<i>TV</i>) steht neben dem Fenster. Neben dem Wohnzimmer ist die Küche. Hinter der Küche ist das Schlafzimmer. Am Ende des Flurs (<i>couloir</i>) ist das Badezimmer.</p>
+    <p><b>Paul :</b> Ich sitze am Schreibtisch im Büro. Ich habe kein Heft auf dem Schreibtisch. In meinem Büro gibt es (<i>il y a</i>) eine Bibliothek, einen Kratzbaum (<i>arbre à chat</i>) und eine Lampe. Auf dem Boden (<i>sur le sol</i>) stehen der Kratzbaum und die Bibliothek. An der Wand hängt das Bild / hängen die Bilder. Die Küche ist im Erdgeschoss (<i>RDC</i>). Das Schlafzimmer ist im 1. Stock. Das Büro ist neben den Toiletten. Die Toiletten sind zwischen dem Büro und dem Schlafzimmer. Hinter dem Büro ist das Fenster.</p>
+    <p class="meta">Repérez chaque préposition de lieu et l'article qui la suit : tous sont au datif, car rien ne se déplace. Pour le meuble, on dit plutôt « Bücherregal » ; « Bibliothek » désigne le lieu.</p>`;
+  root.append(h('h2',null,'Textes du cours'), h('details',{class:'gram'}, h('summary',null,'Décrire une pièce : Jérôme et Paul'), tb));
+  root.append(h('h2',null,'Grammaire essentielle'));
+  GRAMMAR.forEach(g => {
+    const body = h('div',{class:'body'}); body.innerHTML = g.html;
+    root.append(h('details',{class:'gram'}, h('summary',null,g.t), body));
+  });
+}
+
+/* ---------- Moteur d'exercices : séries, notation en trois niveaux, répétition espacée ---------- */
+const INTERVALS = [0,1,2,4,8,16];
+function gradeCard(id, lvl){
+  const c = S.cards[id] || {box:0,due:0};
+  if (lvl===2){ c.box = Math.min(5, c.box+1); c.due = day()+INTERVALS[c.box]; }
+  else if (lvl===1){ c.box = Math.max(1, c.box); c.due = day()+1; }
+  else { c.box = 0; c.due = day(); }
+  c.u = Date.now(); S.cards[id] = c; save();
+}
+const SES = {};
+const COMP = {};
+function newSes(key, steps){ SES[key] = {steps, i:0, c:[0,0,0], fin:false, day:day()}; return SES[key]; }
+function runSes(host, key, o){
+  const ss = SES[key];
+  runCleanups(); host.replaceChildren();
+  if (!ss) return;
+  if (ss.i >= ss.steps.length){ summary(host, ss, o); return; }
+  const st = ss.steps[ss.i];
+  host.append(h('div',{class:'prog',role:'progressbar','aria-valuemin':0,'aria-valuemax':ss.steps.length,'aria-valuenow':ss.i}, h('i',{style:'width:'+(ss.i/ss.steps.length*100)+'%'})));
+  const box = h('div'); host.append(box);
+  COMP[st.kind](box, st, lvl => {
+    ss.c[lvl]++;
+    if (lvl===0 && !st.retry) ss.steps.push(Object.assign({}, st, {retry:true}));
+    ss.i++;
+    runSes(host, key, o);
+  });
+}
+function summary(host, ss, o){
+  if (!ss.fin){ ss.fin = true; if (ss.steps.length && o.onFinish) o.onFinish(ss); }
+  const n = ss.steps.length;
+  host.append(h('div',{class:'panel card'},
+    h('div',{class:'big'}, n ? t('sess_done') : t('nothing')),
+    n ? h('p',{class:'meta'}, t('g2')+' : '+ss.c[2]+'  ·  '+t('g1')+' : '+ss.c[1]+'  ·  '+t('g0')+' : '+ss.c[0]) : h('p',{class:'meta'}, o.empty ? o.empty() : ''),
+    o.extra ? o.extra(ss) : null,
+    h('button',{class:'btn',type:'button',onclick:o.again}, o.againLabel || t('again'))));
+}
+function gradeButtons(onPick, sugg){
+  return h('div',null, h('div',{class:'meta',style:'margin-top:12px'}, t('grade_q')),
+    h('div',{class:'grades'}, [0,1,2].map(l => h('button',{class:'btn '+['no','mid','ok'][l]+(sugg===l?' sugg':''),type:'button',onclick:()=>onPick(l)}, t('g'+l)))));
+}
+
+/* ---------- Cartes : rappel actif (taper), phrases à trous, retourner ---------- */
+const CHUNK = new Set(['repar','react','table']);
+const strip = x => x.replace(/[.,;:!?"«»„“”…()]/g,'');
+function clozeOf(w){
+  const exT = w.ex.split(' ');
+  const lem = w.de.toLowerCase();
+  const isVerb = w.theme==='verben' || w.theme==='verben100';
+  let idx = -1;
+  if (CHUNK.has(w.theme)){
+    const cand = w.de.split(/\s+/).map(strip).filter(x => x.length>=2);
+    if (!cand.length) return null;
+    let tgt = cand[0]; cand.forEach(x => { if (x.length >= tgt.length) tgt = x; });
+    idx = exT.findIndex(x => strip(x).toLowerCase() === tgt.toLowerCase());
+  } else {
+    const plural = (isNoun(w) && w.extra && w.extra!=='–') ? w.extra.split(/[,;]/)[0].trim().toLowerCase() : '';
+    const stem = isVerb ? lem.replace(/e?n$/,'') : '';
+    idx = exT.findIndex(x => {
+      const low = strip(x).toLowerCase();
+      if (!low) return false;
+      if (low===lem || (plural && low===plural)) return true;
+      return stem.length>=3 && low.startsWith(stem) && low.length<=stem.length+3;
+    });
+  }
+  if (idx < 0) return null;
+  const raw = strip(exT[idx]);
+  const pre = (exT[idx].match(/^[«"„]*/)||[''])[0];
+  const post = exT[idx].slice(pre.length + raw.length);
+  return {before: exT.slice(0,idx).join(' ') + (idx ? ' ' : '') + pre, target: raw, after: post + (idx < exT.length-1 ? ' ' : '') + exT.slice(idx+1).join(' '),
+    first: idx===0, hint: isVerb ? t('verb_hint')+' : '+w.de : w.fr};
+}
+function cardComp(box, st, done){
+  const w = st.w;
+  const isNew = !S.cards[w.id];
+  let mode = st.mode || 'fr-de', cz = null;
+  if (isNew) mode = 'de-fr';
+  if (mode==='cloze'){ cz = clozeOf(w); if (!cz) mode = 'fr-de'; }
+  let stage = 'ask', typed = '', verdict = null;
+  const tag = h('div',{class:'tag'}, themeName(w.theme) + (isNew ? '  ·  '+t('new_tag') : ''));
+  const draw = () => { box.replaceChildren(stage==='ask' ? ask() : fb()); };
+  function evaluate(){
+    if (!typed.trim()) return {lvl:0, note:''};
+    let r = judge(typed, [mode==='cloze' ? cz.target : full(w)]), note = '';
+    if (mode!=='cloze' && isNoun(w) && r.lvl<2 && normDe(typed)===normDe(w.de)){ r = {lvl:1, d:r.d}; note = t('note_art'); }
+    if (r.lvl===2){
+      const lastW = typed.trim().split(/\s+/).pop() || '';
+      const needCap = mode==='cloze' ? (!cz.first && /^[A-ZÄÖÜ]/.test(cz.target)) : isNoun(w);
+      if (needCap && lastW && lastW[0]===lastW[0].toLowerCase() && lastW[0]!==lastW[0].toUpperCase()){ r = {lvl:1, d:r.d}; note = t('note_cap'); }
+    }
+    return Object.assign(r, {note});
+  }
+  function pickGrade(l){ gradeCard(w.id, l); done(l); }
+  function ask(){
+    const c = h('div',{class:'panel card'}, tag);
+    if (mode==='de-fr'){
+      c.append(h('div',{class:'big'}, deSpan(w)), speakBtn(full(w)), h('button',{class:'btn',type:'button',onclick:()=>{stage='fb'; draw();}}, t('flip')));
+      return c;
+    }
+    if (mode==='cloze') c.append(h('p',{class:'q',style:'margin:0'}, cz.before, h('span',{class:'blank'}), cz.after), h('div',{class:'meta'}, w.exfr), h('div',{class:'meta'}, cz.hint));
+    else c.append(h('div',{class:'big'}, w.fr));
+    const ph = mode==='cloze' ? t('ph_cloze') : (isNoun(w) ? t('ph_noun') : t('ph_word'));
+    const inp = h('input',{id:'cd-in',type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:'false',lang:'de','aria-label':t('your_answer'),placeholder:ph});
+    c.append(h('form',{class:'ans-in',style:'width:100%;max-width:560px',onsubmit:ev=>{ev.preventDefault(); typed = inp.value; verdict = evaluate(); stage = 'fb'; draw();}}, inp, h('button',{class:'btn',type:'submit'}, t('check'))),
+      h('button',{class:'btn ghost',type:'button',onclick:()=>{typed=''; verdict = {lvl:0,note:''}; stage='fb'; draw();}}, t('dontknow')));
+    setTimeout(() => inp.focus(), 0);
+    return c;
+  }
+  function fb(){
+    const c = h('div',{class:'panel card'}, tag);
+    const extraLine = (w.extra && w.extra!=='–') ? h('div',{class:'meta'}, THEMES.find(x => x.id===w.theme).extra+' : '+w.extra) : null;
+    if (mode==='de-fr'){
+      c.append(h('div',{class:'big'}, deSpan(w)), speakBtn(full(w)),
+        h('div',{class:'ans'}, h('div',{class:'big'}, w.fr), extraLine, h('div',null,h('b',null,w.ex)), h('div',{class:'meta'}, w.exfr), gradeButtons(pickGrade, null)));
+      return c;
+    }
+    if (mode==='cloze') c.append(h('p',{class:'q',style:'margin:0'}, cz.before, h('b',null,cz.target), cz.after), speakBtn(w.ex), h('div',{class:'meta'}, w.exfr));
+    else c.append(h('div',{class:'big'}, deSpan(w)), speakBtn(full(w)), h('div',{class:'meta'}, w.fr));
+    const v = verdict || {lvl:0,note:''};
+    const a = h('div',{class:'ans'});
+    if (typed.trim()) a.append(h('div',{class:'fb '+(v.lvl===2?'ok':(v.lvl===1?'mid':'no')),style:'width:100%;text-align:left'},
+      h('b',null, v.lvl===2 ? t('right') : (v.lvl===1 ? t('almost') : t('wrong'))), ' '+t('yours')+' : '+typed.trim()+(v.note ? '  ·  '+v.note : '')));
+    if (mode!=='cloze') a.append(extraLine, h('div',null,h('b',null,w.ex)), h('div',{class:'meta'}, w.exfr));
+    else a.append(extraLine);
+    a.append(gradeButtons(pickGrade, v.lvl));
+    c.append(a);
+    return c;
+  }
+  draw();
+}
+COMP.card = cardComp;
+
+function startCards(){
+  const t0 = day();
+  const pool = W.filter(w => S.theme==='all' || w.theme===S.theme);
+  const due = shuffle(pool.filter(w => { const c = S.cards[w.id]; return !c || c.due <= t0; })).slice(0,15);
+  newSes('cartes', due.map(w => ({kind:'card', w, mode:S.dir})));
+}
+function viewCards(root){
+  if (!SES.cartes) startCards();
+  const themeSel = h('select',{id:'theme-sel','aria-label':'Thème',onchange:e=>{S.theme=e.target.value; save(); startCards(); render();}},
+    h('option',{value:'all'}, t('all_themes')), THEMES.map(th => h('option',{value:th.id}, th.name)));
+  themeSel.value = S.theme;
+  const modes = [['fr-de','m_typed'],['cloze','m_cloze'],['de-fr','m_flip']];
+  const seg = h('div',{class:'seg',role:'group','aria-label':'Mode'}, modes.map(([m,k]) => h('button',{type:'button','aria-pressed':S.dir===m,onclick:()=>{
+    S.dir = m; save(); SES.cartes.steps.forEach(s => { if (s.kind==='card') s.mode = m; }); render();
+  }}, t(k))));
+  root.append(h('div',{class:'toolbar'}, themeSel, seg));
+  const host = h('div'); root.append(host);
+  runSes(host, 'cartes', {again:()=>{startCards(); render();}, empty:() => {
+    const pool = W.filter(w => S.theme==='all' || w.theme===S.theme);
+    const wait = Math.min(...pool.map(w => (S.cards[w.id]||{due:0}).due)) - day();
+    return wait>0 ? 'Prochaine carte à revoir dans '+wait+' jour'+(wait>1?'s':'')+'.' : 'Toutes les cartes sont à jour.';
+  }});
+}
+
+/* ---------- Quiz ---------- */
+let Q = null;
+const MODES = [
+  ['art','Der, die ou das ?','Trouvez l\'article de chaque nom.'],
+  ['dfr','Allemand → français','Quel est le sens du mot ?'],
+  ['frd','Français → allemand','Retrouvez le mot, avec son article.'],
+  ['gram','Grammaire','Compléter la phrase : accusatif, verbes, Perfekt.'],
+  ['prep','Prépositions et conjonctions','Récit de voyage : datif, accusatif, aber, sondern, denn.'],
+  ['conj','Conjugaison','sein, haben, werden, les verbes modaux, machen et tun.']
+];
+function buildQuiz(mode){
+  const nouns = W.filter(isNoun), others = W.filter(w=>!isNoun(w));
+  if (mode==='art') return pick(nouns,10).map(w => ({p:'___ '+w.de, sub:w.fr, opts:ART, ans:w.art, why:full(w)+' : '+w.fr+'.'}));
+  if (mode==='gram') return pick(GQ,10).map(g => ({p:g[0], sub:'', opts:shuffle(g[1].slice()), ans:g[2], why:g[3]}));
+  if (mode==='prep') return pick(PQ,10).map(g => ({p:g[0], sub:'', opts:shuffle(g[1].slice()), ans:g[2], why:g[3]}));
+  if (mode==='conj'){
+    const keys = Object.keys(CONJ), out = [], seen = new Set();
+    while (out.length < 10){
+      const v = keys[Math.floor(Math.random()*keys.length)], i = Math.floor(Math.random()*6), f = CONJ[v], ans = f[i];
+      if (seen.has(v+i)) continue; seen.add(v+i);
+      const wrong = [...new Set(f.filter(x => x!==ans))];
+      if (wrong.length < 2) continue;
+      out.push({p:PRON[i]+' ___', sub:'Verbe : '+(CL[v]||v+', présent'), opts:shuffle([ans,...pick(wrong,2)]), ans, why:PRON[i]+' '+ans+'  ('+(CL[v]||v)+').'});
+    }
+    return out;
+  }
+  return pick(W,10).map(w => {
+    const same = (isNoun(w)?nouns:others).filter(x => x.id!==w.id);
+    const d = pick(same,3);
+    if (mode==='dfr') return {p:full(w), sub:'', opts:shuffle([w,...d].map(x=>x.fr)), ans:w.fr, why:full(w)+' : '+w.fr+'.  '+w.ex};
+    return {p:w.fr, sub:'', opts:shuffle([w,...d].map(full)), ans:full(w), why:w.fr+' : '+full(w)+'.  '+w.ex};
+  });
+}
+function viewQuiz(root){
+  if (!Q){
+    root.append(h('h2',null,'Choisissez un quiz'), h('div',{class:'modes'}, MODES.map(([id,ti,d]) =>
+      h('button',{class:'mode',type:'button',onclick:()=>{Q={mode:id,qs:buildQuiz(id),i:0,score:0,picked:null,wrong:[]};render();}},
+        h('b',null,ti), h('span',null,d), h('span',null, S.best[id]!=null ? 'Meilleur score : '+S.best[id]+'/10' : '10 questions')))));
+    return;
+  }
+  if (Q.i >= Q.qs.length){
+    const prev = S.best[Q.mode]; if (prev==null || Q.score>prev){ S.best[Q.mode]=Q.score; save(); }
+    root.append(h('div',{class:'panel card'},
+      h('div',{class:'tag'},'Résultat'), h('div',{class:'score'}, Q.score+'/'+Q.qs.length),
+      h('p',{class:'meta'}, Q.score>=9?'Très solide.':Q.score>=6?'Bon début, encore un tour pour fixer.':'Relisez la leçon concernée, puis réessayez.'),
+      Q.wrong.length>0 && h('div',{style:'text-align:left;width:100%'}, h('b',null,'À revoir'), h('ul',{class:'wlist'}, Q.wrong.map(x => h('li',null,x)))),
+      h('div',{class:'actions',style:'display:flex;gap:10px;flex-wrap:wrap;justify-content:center'},
+        h('button',{class:'btn',type:'button',onclick:()=>{const m=Q.mode;Q={mode:m,qs:buildQuiz(m),i:0,score:0,picked:null,wrong:[]};render();}},t('replay')),
+        h('button',{class:'btn ghost',type:'button',onclick:()=>{Q=null;render();}},t('other_quiz')))));
+    return;
+  }
+  const q = Q.qs[Q.i];
+  root.append(
+    h('div',{class:'prog',role:'progressbar','aria-valuemin':0,'aria-valuemax':Q.qs.length,'aria-valuenow':Q.i}, h('i',{style:'width:'+(Q.i/Q.qs.length*100)+'%'})),
+    h('div',{class:'panel'},
+      h('div',{class:'meta'}, 'Question '+(Q.i+1)+' sur '+Q.qs.length+'  ·  score '+Q.score),
+      h('p',{class:'q'}, q.p),
+      q.sub && h('div',{class:'meta'}, q.sub),
+      h('div',{class:'opts'}, q.opts.map(o => {
+        const b = h('button',{class:'opt',type:'button',disabled:Q.picked!==null,onclick:()=>{
+          Q.picked = o;
+          if (o===q.ans) Q.score++; else Q.wrong.push(q.why);
+          render();
+        }}, o);
+        if (Q.picked!==null){ if (o===q.ans) b.classList.add('right'); else if (o===Q.picked) b.classList.add('wrong'); }
+        return b;
+      })),
+      Q.picked!==null && h('div',{class:'fb'}, (Q.picked===q.ans ? t('right')+' ' : t('wrong')+' '), q.why),
+      Q.picked!==null && h('div',{style:'margin-top:14px'}, h('button',{class:'btn',type:'button',onclick:()=>{Q.i++;Q.picked=null;render();}}, Q.i===Q.qs.length-1 ? t('result') : t('next')))));
+}
+
+/* ---------- Atelier Wo / Wohin ---------- */
+/* Ajouter les nouvelles phrases à la fin de LX : l'ordre fixe les identifiants et donc la progression enregistrée. */
+const LXSEC = [['all','Toutes les séries'],['m','À la maison'],['v','En vacances'],['e','À l\'école'],['s','En ville'],['c','Décrire une pièce'],['x','Mes erreurs corrigées'],['p','Prépositions du cours']];
+const LX = `
+m|Jeden Morgen frühstücke ich mit meiner Familie ___ Küche.|in der|wo|die Küche (F)|frühstücken : on reste en place.
+m|Meine Geschwister setzen sich ___ Tisch.|an den|wohin|der Tisch (M)|sich setzen : on va vers la table.
+m|Wir gehen oft ___ Garten, um zu spielen.|in den|wohin|der Garten (M)|gehen : on se déplace.
+m|Die Küche befindet sich ___ Erdgeschoss.|im;in dem|wo|das Erdgeschoss (N)|in + dem se contracte en im.
+m|Die Techniker haben eine Antenne ___ Dach installiert.|auf dem;auf das|wo/wohin|das Dach (N)|Les deux se rencontrent. « auf dem Dach » est le plus courant : le travail se fait sur le toit.
+m|Die Möbelpacker mussten das Sofa ___ fünfte Etage bringen.|in die|wohin|die Etage (F)|bringen : le canapé va quelque part.
+m|Gestern Abend bin ich vor ___ Fernsehen eingeschlafen.|dem|wo|das Fernsehen (N)|einschlafen : pas de déplacement.
+m|Gestern Abend bin ich vor dem Fernsehen ___ Sofa eingeschlafen.|auf dem|wo|das Sofa (N)|einschlafen : pas de déplacement.
+m|Jeden Samstagmorgen fahren meine Eltern ___ Supermarkt.|in den;zum|wohin|der Supermarkt (M)|« zum » (zu + dem) est aussi correct : zu + datif désigne le but.
+m|Sie stellen den Käse ___ Kühlschrank.|in den|wohin|der Kühlschrank (M)|stellen : on pose l'objet quelque part.
+v|Das Ferienhaus liegt direkt ___ Bodensee.|am;an dem|wo|der Bodensee (M)|an + dem = am.
+v|Wir können nicht immer ___ Bodensee schwimmen.|im;in dem|wo|der Bodensee (M)|On nage dans le lac : on reste dans le lac.
+v|Deshalb werde ich heute nicht ___ Wasser gehen.|ins;in das|wohin|das Wasser (N)|in + das = ins.
+v|Im Urlaub wohnen wir nie in ___ Stadt.|der|wo|die Stadt (F)|wohnen : pas de déplacement.
+v|Unser Haus liegt direkt ___ Küste.|an der|wo|die Küste (F)|liegen : position.
+v|Nachmittags gehen wir ___ Meer spazieren.|am;ans;an dem;an das|wo/wohin|das Meer (N)|« am Meer spazieren gehen » (se promener au bord de la mer) et « ans Meer gehen » (aller à la mer) existent tous les deux.
+v|Am Fluss ist es verboten, ___ Wasser zu springen.|ins;in das|wohin|das Wasser (N)|springen in : on saute dans l'eau.
+v|Nächsten Sommer habe ich Lust, ___ Meer zu reisen.|ans;an das|wohin|das Meer (N)|an + das = ans.
+v|Ich möchte so gerne ___ Strand gehen.|an den|wohin|der Strand (M)|gehen : on se déplace.
+v|Gestern war ich ___ Schwimmbad.|im;in dem|wo|das Schwimmbad (N)|sein : position.
+v|Gestern war ich im Schwimmbad, aber ich war nicht ___ Wasser.|im;in dem|wo|das Wasser (N)|sein : position.
+v|Ich setzte mich ___ Rand des Pools.|an den|wohin|der Rand (M)|Attention : Rand est masculin (der Rand). L'indication (N) du polycopié est une coquille.
+v|Im Sommer reisen sehr viele Menschen ___ Nordseeküste.|an die|wohin|die Nordseeküste (F)|reisen : on se déplace.
+e|Die Kinder gehen um 8 Uhr ___ Schule.|in die;zur|wohin|die Schule (F)|gehen : on se déplace.
+e|Peter bleibt jeden Tag von 8 bis 13 Uhr ___ Schule.|in der|wo|die Schule (F)|bleiben : on reste.
+e|Wenn die Pause klingelt, laufen die Schüler ___ Schulhof.|auf den|wohin|der Schulhof (M)|laufen : on se déplace.
+e|Die Kinder bleiben eine halbe Stunde ___ Schulhof.|auf dem|wo|der Schulhof (M)|bleiben : on reste.
+e|Wenn die Pause zu Ende ist, gehen sie ___ Klasse hinein.|in die|wohin|die Klasse (F)|hinein confirme le mouvement.
+e|Um 16 Uhr gehen die Kinder ___ Hause.|nach|idiom|nach Hause|Expression figée : nach Hause (vers la maison).
+s|Gestern waren wir ___ Theater.|im;in dem|wo|das Theater (N)|sein : position.
+s|Die Leute fahren ___ Theater, um sich zu unterhalten.|ins;in das|wohin|das Theater (N)|fahren : on se déplace.
+s|Heute ist das Theater geschlossen, aber ihr wollt trotzdem ___ Theater gehen.|ins;in das|wohin|das Theater (N)|gehen : on se déplace.
+s|Ich soll jeden Morgen um halb neun ___ Büro fahren.|ins;in das|wohin|das Büro (N)|fahren : on se déplace.
+s|Ich habe gestern ___ Supermarkt eingekauft.|im;in dem|wo|der Supermarkt (M)|Les courses se font dans le magasin : position.
+s|Ich muss noch ___ Supermarkt gehen, denn ich habe keine Milch mehr.|in den;zum|wohin|der Supermarkt (M)|gehen : on se déplace.
+s|Am Wochenende treffen sich viele Jugendliche ___ Einkaufszentrum.|im;in dem|wo|das Einkaufszentrum (N)|sich treffen : on se retrouve sur place.
+s|Hast du den Film ___ Kino gesehen?|im;in dem|wo|das Kino (N)|sehen : position.
+s|Hast du den Film im Kino oder ___ Fernsehen gesehen?|im;in dem|wo|das Fernsehen (N)|« im Fernsehen » : à la télévision.
+s|Es hat angefangen zu regnen, deshalb bin ich ___ Apotheke gegangen.|in die|wohin|die Apotheke (F)|gehen : on se déplace.
+s|Die Leute kommen ___ Apotheke, um Medikamente zu kaufen.|in die|wohin|die Apotheke (F)|kommen in : on entre dans la pharmacie, donc mouvement.
+s|Es regnet, deshalb bleibe ich heute lieber ___ Hause.|zu|idiom|zu Hause|On reste chez soi : zu Hause.
+s|Johann ist schon ___ Hause gegangen.|nach|idiom|nach Hause|On rentre : nach Hause.
+c|Eine Wasserflasche steht zwischen ___ Lampe und einem Buch.|der|wo|die Lampe (F)|Après zwischen, les deux compléments sont au datif : der Lampe, einem Buch.
+c|Meine Brille liegt vor ___ Lampe.|der|wo|die Lampe (F)|liegen : position.
+c|Der Fernseher steht ___ Fenster.|neben dem|wo|das Fenster (N)|stehen : position.
+c|Hinter ___ Küche ist das Schlafzimmer.|der|wo|die Küche (F)|sein : position.
+c|Ich stelle die Wasserflasche zwischen ___ Lampe und das Buch.|die|wohin|die Lampe (F)|stellen : on déplace la bouteille.
+c|Das Bild hängt ___ Wand.|an der|wo|die Wand (F)|hängen intransitif (être accroché) : Wo ?
+c|Ich hänge das Bild ___ Wand.|an die|wohin|die Wand (F)|hängen transitif (accrocher) : Wohin ?
+c|Auf ___ Boden stehen der Kratzbaum und die Bibliothek.|dem|wo|der Boden (M)|stehen : position.
+c|Die Toiletten sind zwischen ___ Büro und dem Schlafzimmer.|dem|wo|das Büro (N)|sein : position.
+x|Ich habe den Hausschlüssel ___ Schreibtisch gelegt.|auf den|wohin|der Schreibtisch (M)|Vous aviez écrit « auf das Büro » : Büro est la pièce, le meuble est der Schreibtisch.
+x|Wo liegt deine Tasche ? Meine Tasche liegt ___ Zimmer.|im;in dem|wo|das Zimmer (N)|Pensez à la contraction in + dem = im, et à la majuscule.
+x|Wo steht dein Auto ? Mein Auto steht ___ Garage.|in der|wo|die Garage (F)|Vous aviez écrit « Dein Auto » : on répond avec « mein ».
+x|Woher kommst du gerade ? Ich komme gerade ___ Sport.|vom;von dem|woher|der Sport (M)|« gerade » demande d'où vous arrivez à l'instant, pas votre pays.
+x|Woher kommt Roger Federer ? Er kommt ___ Schweiz.|aus der|woher|die Schweiz (F)|Pays avec article : aus der Schweiz, aus den USA. Sans article : aus Deutschland.
+x|Wohin läuft der Hund ? Er läuft ___ Garten.|in den|wohin|der Garten (M)|Cette question était restée sans réponse dans le polycopié.
+x|Wohin stellst du die Bücher ? Ich stelle die Bücher ___ Tisch.|auf den|wohin|der Tisch (M)|On répond à la 1re personne : « Ich stelle… ».
+x|Wo triffst du am liebsten deine Freunde ? Ich treffe sie am liebsten ___ Café.|im;in dem|wo|das Café (N)|Cette question était restée sans réponse dans le polycopié.
+p|Wir gehen in ___ Ferien.|die|wohin|die Ferien (PL)|gehen : on se déplace. Au pluriel, l'accusatif est die.
+p|Wir arbeiten in ___ Tourismusbüro.|einem|wo|das Tourismusbüro (N)|arbeiten : on reste sur place. Datif neutre : einem.
+p|Wir setzen uns auf ___ Stuhl.|einen|wohin|der Stuhl (M)|sich setzen : on va vers la chaise. Accusatif masculin : einen.
+p|Wir sitzen auf ___ Stuhl.|einem|wo|der Stuhl (M)|sitzen : position. Datif masculin : einem.
+p|Wir frühstücken auf ___ Terrasse.|der|wo|die Terrasse (F)|frühstücken : on reste en place.
+p|Wir fliegen über ___ Insel.|eine|wohin|die Insel (F)|fliegen : on se déplace. (Si l'on tourne au-dessus de l'île, « über einer Insel » se dit aussi.)
+p|Wir fahren unter ___ Brücke.|eine|wohin|die Brücke (F)|fahren : on passe sous le pont.
+p|Wir befinden uns unter ___ Brücke.|einer|wo|die Brücke (F)|sich befinden : position.
+p|Wir legen den Ball auf ___ Boden.|den|wohin|der Boden (M)|legen : on pose à plat quelque part.
+p|Der Ball liegt auf ___ Boden.|dem|wo|der Boden (M)|liegen : position.
+p|Die Flasche steht auf ___ Boden.|dem|wo|der Boden (M)|stehen : position.
+p|Wir stellen die Flasche auf ___ Boden.|den|wohin|der Boden (M)|stellen : on pose debout quelque part.
+p|Wir spazieren ___ Rhein.|am;an dem|wo|der Rhein (M)|« spazieren » seul décrit une promenade sur place : datif. Avec gehen : « Wir gehen an den Rhein ».
+p|Kann man ___ Rhein die Schiffe fahren sehen?|am;an dem|wo|der Rhein (M)|Verbe à l'infinitif (fahren sehen) : aucun déplacement de la personne.
+p|Wir gehen ___ Konzert.|zum;ins;zu dem;in das|idiom|das Konzert (N)|« zum Konzert » : but, événement. « ins Konzert » se dit aussi (on entre dans la salle).
+p|Wir gehen ___ Universität.|zur;in die;an die|idiom|die Universität (F)|« zur Universität » : s'y rendre. « an die Universität » : y aller pour étudier. Les deux se disent.
+p|Wir gehen ___ Bett.|ins;in das|idiom|das Bett (N)|On entre dans le lit : in + accusatif.
+p|Wir gehen ___ Zimmer.|ins;in das|idiom|das Zimmer (N)|Lieu fermé : in + accusatif.
+p|Wir gehen ___ Küste.|an die|idiom|die Küste (F)|Lieu ouvert dont on s'approche sans entrer : an + accusatif.
+p|Wir gehen ___ Terrasse.|auf die|idiom|die Terrasse (F)|Lieu ouvert sur lequel on monte : auf + accusatif.
+p|Wir gehen ___ Post.|zur;auf die|idiom|die Post (F)|Institution : zu + datif. « auf die Post » se dit aussi.
+p|Wir gehen ___ Wald.|in den|idiom|der Wald (M)|On entre dans la forêt : in + accusatif.
+p|Wir gehen ___ Hause.|nach|idiom|nach Hause|Rentrer chez soi : nach Hause.
+p|Wir gehen ___ Haus.|ins;in das|idiom|das Haus (N)|On entre dans la maison : in + accusatif.
+p|Wir gehen ___ Flughafen.|zum;in den;zu dem|idiom|der Flughafen (M)|« zum Flughafen » : se rendre à l'aéroport. « in den Flughafen » : entrer dans le bâtiment.
+p|Wir gehen ___ Kino.|ins;in das|idiom|das Kino (N)|Bâtiment dans lequel on entre : in + accusatif.
+p|Wir gehen ___ Hof.|in den;auf den|idiom|der Hof (M)|in den Hof : cour intérieure. auf den Hof : cour ouverte, ferme.
+p|Wir gehen ___ Küche.|in die|idiom|die Küche (F)|Pièce : in + accusatif.
+p|Wir gehen ___ 3. Stock.|in den|idiom|der Stock (M)|On monte à l'étage : in den dritten Stock.
+p|Wir gehen ___ Toiletten.|in die;auf die;zu den|idiom|die Toiletten (PL)|Au singulier, on dit surtout « auf die Toilette » ou « zur Toilette ».
+p|Wir gehen ___ Urlaub.|in den|idiom|der Urlaub (M)|Expression : in den Urlaub gehen ou fahren.
+p|Wir gehen ___ Strand.|an den|idiom|der Strand (M)|Lieu ouvert dont on s'approche sans entrer : an + accusatif.
+`.trim().split('\n').map((l,i) => { const p = l.split('|'); return {id:'ex-'+i, sec:p[0], text:p[1], ans:p[2].split(';'), mode:p[3], noun:p[4], extra:p[5]||''}; });
+const CORR = [
+ ['Wohin stellst du die Bücher ?','Die Bücher stellst du auf den Tisch.','Ich stelle die Bücher auf den Tisch.','On répond à la 1re personne. L\'accusatif « auf den Tisch » était juste.'],
+ ['Wohin hast du den Hausschlüssel gelegt ?','… habe ich auf das Büro gelegt.','… habe ich auf den Schreibtisch gelegt.','Das Büro est la pièce. Le meuble est der Schreibtisch (M), donc auf den.'],
+ ['Wohin fährt Jan jeden Montagmorgen ?','… fährt Jan zum Büro.','… fährt Jan ins Büro.','« zum Büro » se comprend, mais « ins Büro » ou « zur Arbeit » est la forme naturelle.'],
+ ['Wohin fährst du jeden Samstag ?','… farhe ich zum Sport.','… fahre ich zum Sport.','Faute de frappe.'],
+ ['Wohin willst du dich hinsetzen ?','… neben das fenster …','… neben das Fenster …','Accusatif neutre juste. Les noms prennent une majuscule.'],
+ ['Woher kommst du gerade ?','Ich komme aus Frankreich.','Ich komme gerade vom Sport.','« gerade » : d\'où venez-vous à l\'instant ? Pas votre pays.'],
+ ['Wo liegt deine Tasche ?','Meine Tasche liegt in dem zimmer.','Meine Tasche liegt im Zimmer.','Contraction in + dem = im, et majuscule à Zimmer.'],
+ ['Wo steht dein Auto ?','Dein Auto steht in der garage.','Mein Auto steht in der Garage.','On répond avec « mein », et Garage prend une majuscule.'],
+ ['Wohin läuft der Hund ? / Wo triffst du am liebsten deine Freunde ?','(pas de réponse)','Der Hund läuft in den Garten. / Ich treffe meine Freunde am liebsten im Café.','Ces deux phrases sont dans la série « Mes erreurs corrigées ».']
+];
+const LABEL = {wo:'Wo ?', wohin:'Wohin ?', woher:'Woher ?'};
+const GENERIC = {
+  wo:'Wo ? : position, aucun déplacement, donc datif.',
+  wohin:'Wohin ? : direction, déplacement, donc accusatif.',
+  woher:'Woher ? : provenance, donc aus ou von + datif.',
+  'wo/wohin':'Les deux lectures sont possibles ici.',
+  idiom:''
+};
+let lxSec = 'all';
+function startLx(){
+  const pool = LX.filter(x => lxSec==='all' || x.sec===lxSec);
+  newSes('lieux', dueFirst(pool).slice(0,12).map(item => ({kind:'lieux', item})));
+}
+function lieuxComp(box, st, done){
+  const it = st.item;
+  let step = it.mode==='idiom' ? 'a' : 'q', choice = null, res = null;
+  const parts = it.text.split('___');
+  const sentence = fill => h('p',{class:'q'}, parts[0], fill, parts[1]);
+  const draw = () => {
+    const c = h('div',{class:'panel'}, h('div',{class:'meta'}, it.noun));
+    if (step==='q'){
+      c.append(sentence(h('span',{class:'blank'})), h('div',{class:'meta',style:'margin-top:8px'}, t('q_which')),
+        h('div',{class:'opts row3'}, [['wo','Wo ?','pos'],['wohin','Wohin ?','dir'],['woher','Woher ?','prov']].map(([m,a,k]) =>
+          h('button',{class:'opt',type:'button',onclick:()=>{
+            choice = m;
+            if (!it.mode.split('/').includes(m)){ const key = it.mode.split('/')[0]; S.errs[key] = (S.errs[key]||0)+1; save(); }
+            step = 'a'; draw();
+          }}, h('b',null,a), ' '+tl(k)))));
+    } else if (step==='a'){
+      const ph = /___ Hause/.test(it.text) ? t('ph_nach') : (/\b(in|vor|an|auf|unter|zwischen|neben|hinter) ___/i.test(it.text) ? t('ph_art') : t('ph_prep'));
+      const inp = h('input',{id:'lx-in',type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:'false',lang:'de','aria-label':t('your_answer'),placeholder:ph});
+      c.append(sentence(h('span',{class:'blank'})));
+      if (choice){
+        const good = it.mode.split('/').includes(choice);
+        c.append(h('div',{class:'meta',style:'margin-top:8px'}, good ? t('good_q')+' : '+LABEL[choice]+'.' : t('other_q')+' '+LABEL[it.mode.split('/')[0]]+'.'));
+      }
+      c.append(h('form',{class:'ans-in',onsubmit:ev=>{
+        ev.preventDefault(); if (!inp.value.trim()) return;
+        const ok = it.ans.map(normDe).includes(normDe(inp.value));
+        res = {ok, val:inp.value, lvl: ok ? (st.retry ? 1 : 2) : 0};
+        gradeCard(it.id, res.lvl); step = 'fb'; draw();
+      }}, inp, h('button',{class:'btn',type:'submit'}, t('check'))));
+      setTimeout(() => inp.focus(), 0);
+    } else {
+      c.append(sentence(h('b',null,it.ans[0])),
+        h('div',{class:'fb '+(res.ok?'ok':'no')},
+          h('p',null, h('b',null, res.ok ? t('right') : t('wrong')), res.ok ? '' : ' '+t('expected')+' : '+it.ans[0]+'. '+t('yours')+' : '+res.val.trim()+'.'),
+          it.ans.length>1 ? h('p',{class:'meta'}, t('also')+' : '+it.ans.slice(1).join(', ')+'.') : null,
+          GENERIC[it.mode] ? h('p',null,GENERIC[it.mode]) : null,
+          it.extra ? h('p',null,it.extra) : null,
+          res.ok ? null : h('p',{class:'meta'}, t('retry_note'))),
+        h('div',{style:'margin-top:14px'}, h('button',{class:'btn',type:'button',onclick:()=>done(res.lvl)}, t('next'))));
+    }
+    box.replaceChildren(c);
+  };
+  draw();
+}
+COMP.lieux = lieuxComp;
+function viewLieux(root){
+  if (!SES.lieux) startLx();
+  const sel = h('select',{id:'lx-sec','aria-label':'Série',onchange:e=>{lxSec=e.target.value; startLx(); render();}}, LXSEC.map(([v,l]) => h('option',{value:v}, l)));
+  sel.value = lxSec;
+  const corr = h('table',{class:'corr'},
+    h('tr',null, ['Question','Votre réponse','Correction','Pourquoi'].map(x => h('th',null,x))),
+    CORR.map(r => h('tr',null, h('td',null,r[0]), h('td',null,h('del',null,r[1])), h('td',null,h('ins',null,r[2])), h('td',null,r[3]))));
+  root.append(
+    h('h2',null,'Atelier Wo / Wohin / Woher'),
+    h('p',{class:'meta'},'Pour chaque phrase, posez-vous d\'abord la question (Wo, Wohin ou Woher), puis écrivez la forme. Ce diagnostic en deux temps installe le réflexe qui évite la confusion datif / accusatif. Les phrases ratées reviennent plus souvent.'),
+    h('details',{class:'gram'}, h('summary',null,'Vos réponses du polycopié, corrigées'), h('div',{class:'text-box',style:'max-width:none'}, h('div',{class:'tbl'}, corr))),
+    h('div',{class:'toolbar'}, sel));
+  const host = h('div'); root.append(host);
+  runSes(host, 'lieux', {again:()=>{startLx(); render();}, empty:() => 'Toutes les phrases de cette série sont planifiées pour plus tard.'});
+}
+
+
+/* ---------- Écoute : formes orales, dictées, dialogues ---------- */
+/* Ajouter les nouvelles dictées à la fin de DICT : l'ordre fixe les identifiants et donc la progression enregistrée. */
+const ORAL = [
+ ['nich','nicht','pas',"Ich weiß nich, was ich kochen soll."],
+ ['nix','nichts','rien',"Wir ham noch gar nix eingekauft."],
+ ['haste','hast du','tu as',"Haste mal 'nen Moment?"],
+ ['kannste','kannst du','tu peux',"Kannste mir ma das Salz geben?"],
+ ['willste','willst du','tu veux',"Willste noch 'n Stück Kuchen?"],
+ ['biste','bist du','tu es',"Biste müde?"],
+ ['gehste','gehst du','tu vas',"Gehste mit zum Supermarkt?"],
+ ['ham wa','haben wir','nous avons, on a',"Ham wa noch Brot?"],
+ ['ham','haben','avoir (nous, ils)',"Wir ham um sieben Uhr einen Tisch reserviert."],
+ ['isses','ist es','est-ce que c\'est',"Isses schon fertig?"],
+ ['is','ist','est',"Wo is denn der Schlüssel?"],
+ ['gibt\'s','gibt es','il y a',"Was gibt's heute zum Abendessen?"],
+ ['schmeckt\'s','schmeckt es','est-ce que c\'est bon',"Schmeckt's dir?"],
+ ['\'ne','eine','une',"Das is 'ne gute Idee."],
+ ['\'nen','einen','un (masculin, accusatif)',"Haste mal 'nen Moment?"],
+ ['\'n','ein','un (neutre ou nominatif)',"Soll ich dir 'n bisschen helfen?"],
+ ['ma','mal','donc, un peu (adoucit une demande)',"Kannste mir ma das Salz geben?"],
+ ['hab\'','habe','j\'ai',"Ich hab' keine Ahnung."],
+ ['gehn','gehen','aller (nous, ils)',"Komm, wir gehn jetzt essen."],
+ ['ne?','nicht wahr?','n\'est-ce pas ?',"Das schmeckt gut, ne?"]
+];
+const DICT = `
+Haste mal 'nen Moment?|Hast du mal einen Moment?|Tu as un moment ?
+Ich weiß nich, was ich kochen soll.|Ich weiß nicht, was ich kochen soll.|Je ne sais pas quoi cuisiner.
+Kommste morgen zum Essen?|Kommst du morgen zum Essen?|Tu viens manger demain ?
+Ham wa noch Brot?|Haben wir noch Brot?|On a encore du pain ?
+Was gibt's heute zum Abendessen?|Was gibt es heute zum Abendessen?|Qu'est-ce qu'il y a à dîner ce soir ?
+Isses schon fertig?|Ist es schon fertig?|C'est déjà prêt ?
+Willste noch 'n Stück Kuchen?|Willst du noch ein Stück Kuchen?|Tu veux encore un morceau de gâteau ?
+Ich hab' keine Ahnung.|Ich habe keine Ahnung.|Je n'en ai aucune idée.
+Biste müde?|Bist du müde?|Tu es fatigué ?
+Gehste mit zum Supermarkt?|Gehst du mit zum Supermarkt?|Tu viens avec moi au supermarché ?
+Wir ham noch gar nix eingekauft.|Wir haben noch gar nichts eingekauft.|On n'a encore rien acheté du tout.
+Kannste mir ma das Salz geben?|Kannst du mir mal das Salz geben?|Tu peux me passer le sel ?
+Das is 'ne gute Idee.|Das ist eine gute Idee.|C'est une bonne idée.
+Wo is denn der Schlüssel?|Wo ist denn der Schlüssel?|Où est donc la clé ?
+Wir ham um sieben Uhr einen Tisch reserviert.|Wir haben um sieben Uhr einen Tisch reserviert.|On a réservé une table pour sept heures.
+Hast du heute Abend schon was vor?||Tu as déjà quelque chose de prévu ce soir ?
+Komm, wir gehn jetzt essen.|Komm, wir gehen jetzt essen.|Viens, on va manger maintenant.
+Soll ich dir 'n bisschen helfen?|Soll ich dir ein bisschen helfen?|Je peux t'aider un peu ?
+Du musst nich alles aufessen.|Du musst nicht alles aufessen.|Tu n'es pas obligé de tout finir.
+Meine Schwiegermutter kommt am Sonntag zu Besuch.||Ma belle-mère vient nous rendre visite dimanche.
+Schmeckt's dir?|Schmeckt es dir?|Ça te plaît ? C'est bon ?
+Is dir kalt?|Ist dir kalt?|Tu as froid ?
+Ich bin gleich wieder da.||Je reviens tout de suite.
+Mach dir keinen Stress, wir ham Zeit.|Mach dir keinen Stress, wir haben Zeit.|Ne te mets pas la pression, on a le temps.
+Das war echt lecker, danke!||C'était vraiment délicieux, merci !
+Ich muss nur kurz mal telefonieren.||Je dois juste téléphoner un instant.
+Wann kommen deine Eltern? Um acht?||Quand viennent tes parents ? À huit heures ?
+`.trim().split('\n').map((l,i) => { const p = l.split('|'); return {id:'dc-'+i, oral:p[0], std:p[1]||'', fr:p[2]}; });
+
+const pair = x => Array.isArray(x) ? x : [x, x];
+const qLoc = p => S.imm===0 ? pair(p)[0] : pair(p)[1];
+const oLoc = p => S.imm===2 ? pair(p)[1] : pair(p)[0];
+const DIAL = [
+ {id:'d1', title:['Le repas du dimanche','Das Sonntagessen'], lines:[
+   ['A',"Haste schon was für Sonntag eingekauft?","Hast du schon etwas für Sonntag eingekauft?"],
+   ['B',"Nee, noch nich. Ham wa überhaupt genug Wein?","Nein, noch nicht. Haben wir überhaupt genug Wein?"],
+   ['A',"Ich glaub, wir ham nur noch zwei Flaschen. Kannste noch 'ne Flasche Rotwein mitbringen?","Ich glaube, wir haben nur noch zwei Flaschen. Kannst du noch eine Flasche Rotwein mitbringen?"],
+   ['B',"Klar, mach ich. Um wie viel Uhr kommen deine Eltern?","Klar, mache ich. Um wie viel Uhr kommen deine Eltern?"],
+   ['A',"Gegen halb eins. Meine Mutter bringt den Nachtisch mit.",""],
+   ['B',"Super. Dann koch ich Suppe und Fisch.","Super. Dann koche ich Suppe und Fisch."]],
+  qs:[
+   {q:['Que doit acheter B ?','Was soll B kaufen?'], o:[['Du vin rouge','Rotwein'],['Du pain','Brot'],['Du poisson','Fisch']], a:0, ev:2},
+   {q:['À quelle heure arrivent les parents ?','Wann kommen die Eltern?'], o:[['Vers 11 h 30','Gegen halb zwölf'],['Vers 12 h 30','Gegen halb eins'],['Vers 13 h 30','Gegen halb zwei']], a:1, ev:4},
+   {q:['Qui apporte le dessert ?','Wer bringt den Nachtisch mit?'], o:[['B','B'],['La mère de A','Die Mutter von A'],['Personne','Niemand']], a:1, ev:4}]},
+ {id:'d2', title:['Chez les beaux-parents','Bei den Schwiegereltern'], lines:[
+   ['A',"Na, Paul, schmeckt's dir?","Na, Paul, schmeckt es dir?"],
+   ['B',"Ja, sehr gut! Das Fleisch is echt lecker.","Ja, sehr gut! Das Fleisch ist echt lecker."],
+   ['A',"Danke. Möchtest du noch 'n bisschen Soße?","Danke. Möchtest du noch ein bisschen Soße?"],
+   ['B',"Gern, ein bisschen. Und könnte ich noch ein Glas Wasser haben?",""],
+   ['A',"Klar, hol dir einfach eins aus der Küche.",""]],
+  qs:[
+   {q:['Comment Paul trouve-t-il le repas ?','Wie findet Paul das Essen?'], o:[['Très bon','Sehr gut'],['Trop salé','Zu salzig'],['Trop froid','Zu kalt']], a:0, ev:1},
+   {q:['Que veut Paul en plus de la sauce ?','Was möchte Paul außer der Soße?'], o:[['Du vin','Wein'],['Un verre d\'eau','Ein Glas Wasser'],['Du pain','Brot']], a:1, ev:3},
+   {q:['Où Paul trouve-t-il l\'eau ?','Wo findet Paul das Wasser?'], o:[['Dans la cuisine','In der Küche'],['Dans le jardin','Im Garten'],['Dans la cave','Im Keller']], a:0, ev:4}]},
+ {id:'d3', title:['Un cadeau d\'anniversaire','Ein Geburtstagsgeschenk'], lines:[
+   ['A',"Sag ma, hast du am Samstag schon was vor?","Sag mal, hast du am Samstag schon etwas vor?"],
+   ['B',"Eigentlich nich. Warum?","Eigentlich nicht. Warum?"],
+   ['A',"Meine Schwester hat Geburtstag, und wir ham keine Ahnung, was wir schenken sollen.","Meine Schwester hat Geburtstag, und wir haben keine Ahnung, was wir schenken sollen."],
+   ['B',"Wie wär's mit 'nem Buch? Sie liest doch gern.","Wie wäre es mit einem Buch? Sie liest doch gern."],
+   ['A',"Hm, ich glaub, sie hat schon zu viele. Vielleicht 'ne Karte fürs Kino?","Hm, ich glaube, sie hat schon zu viele. Vielleicht eine Karte fürs Kino?"],
+   ['B',"Gute Idee! Dann gehn wir alle zusammen ins Kino.","Gute Idee! Dann gehen wir alle zusammen ins Kino."]],
+  qs:[
+   {q:['Pourquoi A appelle-t-il ?','Warum fragt A?'], o:[['Sa sœur fête son anniversaire','Die Schwester hat Geburtstag'],['Il cherche un restaurant','Er sucht ein Restaurant'],['Il veut déménager','Er will umziehen']], a:0, ev:2},
+   {q:['Pourquoi pas un livre ?','Warum kein Buch?'], o:[['Elle n\'aime pas lire','Sie liest nicht gern'],['Elle en a déjà trop','Sie hat schon zu viele'],['C\'est trop cher','Es ist zu teuer']], a:1, ev:4},
+   {q:['Que décident-ils finalement ?','Was beschließen sie am Ende?'], o:[['Un livre','Ein Buch'],['Un dîner','Ein Abendessen'],['Des places de cinéma, et d\'y aller ensemble','Kinokarten, und alle gehen zusammen']], a:2, ev:5}]},
+ {id:'d4', title:['Au téléphone avec la mère','Telefonat mit der Mutter'], lines:[
+   ['A',"Hallo Mama, ich bin's.","Hallo Mama, ich bin es."],
+   ['B',"Ach, hallo! Wie geht's? Ich hab' dich lange nich gehört.","Ach, hallo! Wie geht es dir? Ich habe dich lange nicht gehört."],
+   ['A',"Gut, aber ich hab' viel zu tun. Ich ruf dich am Wochenende an, okay?","Gut, aber ich habe viel zu tun. Ich rufe dich am Wochenende an, okay?"],
+   ['B',"Kommt ihr am Sonntag zum Mittagessen? Ich koch Rouladen.","Kommt ihr am Sonntag zum Mittagessen? Ich koche Rouladen."],
+   ['A',"Ich glaub, ja. Ich frag mal Anna. Wir sagen dir heut Abend Bescheid.","Ich glaube, ja. Ich frage mal Anna. Wir sagen dir heute Abend Bescheid."]],
+  qs:[
+   {q:['Pourquoi A n\'a-t-il pas appelé plus tôt ?','Warum hat A nicht früher angerufen?'], o:[['Il a beaucoup de travail','Er hat viel zu tun'],['Il était malade','Er war krank'],['Il a perdu son téléphone','Er hat sein Handy verloren']], a:0, ev:2},
+   {q:['Que prépare la mère pour dimanche ?','Was kocht die Mutter am Sonntag?'], o:[['De la soupe','Suppe'],['Des roulades de bœuf','Rouladen'],['Du poisson','Fisch']], a:1, ev:3},
+   {q:['Quand A donnera-t-il sa réponse ?','Wann gibt A Bescheid?'], o:[['Ce soir','Heute Abend'],['Demain matin','Morgen früh'],['Dimanche','Am Sonntag']], a:0, ev:4}]},
+ {id:'d5', title:['Au supermarché','Im Supermarkt'], lines:[
+   ['A',"Hast du die Einkaufsliste dabei?",""],
+   ['B',"Ja, hier. Wir brauchen Milch, Eier und 'n Brot.","Ja, hier. Wir brauchen Milch, Eier und ein Brot."],
+   ['A',"Und was is mit dem Käse? Ham wa noch welchen?","Und was ist mit dem Käse? Haben wir noch welchen?"],
+   ['B',"Nee, der is alle. Nimm den da, der kostet nur zwei Euro.","Nein, der ist alle. Nimm den da, der kostet nur zwei Euro."],
+   ['A',"Okay. Isses okay, wenn ich noch Schokolade mitnehm?","Okay. Ist es okay, wenn ich noch Schokolade mitnehme?"],
+   ['B',"Na klar, aber nich zu viel!","Na klar, aber nicht zu viel!"]],
+  qs:[
+   {q:['Quel produit est épuisé à la maison ?','Was ist zu Hause alle?'], o:[['Le lait','Milch'],['Le fromage','Käse'],['Le pain','Brot']], a:1, ev:3},
+   {q:['Combien coûte le fromage conseillé ?','Was kostet der empfohlene Käse?'], o:[['1 euro','Einen Euro'],['2 euros','Zwei Euro'],['12 euros','Zwölf Euro']], a:1, ev:3},
+   {q:['Que veut A en plus ?','Was will A noch mitnehmen?'], o:[['Du chocolat','Schokolade'],['Du vin','Wein'],['Des fruits','Obst']], a:0, ev:4}]},
+ {id:'d6', title:['Un malentendu (phrases de réparation)','Ein Missverständnis'], lines:[
+   ['A',"Wir treffen uns um halb acht vorm Kino.","Wir treffen uns um halb acht vor dem Kino."],
+   ['B',"Wie bitte? Kannst du das bitte wiederholen? Ich hab' dich nich richtig verstanden.","Wie bitte? Kannst du das bitte wiederholen? Ich habe dich nicht richtig verstanden."],
+   ['A',"Um halb acht! Vor dem Kino!",""],
+   ['B',"Ach so! Kannst du bitte ein bisschen langsamer sprechen?",""],
+   ['A',"Klar. Wir. Treffen. Uns. Um halb acht. Vor dem Kino.",""],
+   ['B',"Danke! Jetzt hab' ich's verstanden.","Danke! Jetzt habe ich es verstanden."]],
+  qs:[
+   {q:['À quelle heure ont-ils rendez-vous ?','Wann treffen sie sich?'], o:[['19 h 30','Halb acht'],['20 h 30','Halb neun'],['18 h 00','Sechs Uhr']], a:0, ev:0},
+   {q:['Où se retrouvent-ils ?','Wo treffen sie sich?'], o:[['Au cinéma','Vor dem Kino'],['Au restaurant','Im Restaurant'],['À la gare','Am Bahnhof']], a:0, ev:2},
+   {q:['Que demande B en dernier ?','Was bittet B zuletzt?'], o:[['De parler plus lentement','Langsamer zu sprechen'],['De payer','Zu bezahlen'],['De venir plus tôt','Früher zu kommen']], a:0, ev:3}]}
+];
+
+function scoreDict(typed, targets){
+  const got = toks(typed); let best = null;
+  targets.forEach((tg,i) => { const exp = toks(tg); const al = align(exp, got); if (!best || al.errors < best.al.errors) best = {i, exp, al}; });
+  const len = best.exp.length, e = best.al.errors;
+  const lvl = !got.length ? 0 : (e===0 ? 2 : (e <= Math.max(1, Math.floor(len*0.2)) ? 1 : 0));
+  return {lvl, best, got, errs:e};
+}
+function playRow(text, extraNodes){
+  return h('div',{class:'actions'},
+    h('button',{class:'btn ghost',type:'button',onclick:()=>say(text,{rate:1})}, '▶ '+t('listen')),
+    h('button',{class:'btn ghost',type:'button',onclick:()=>say(text,{rate:0.75})}, '▶ '+t('slow')),
+    h('button',{class:'btn ghost',type:'button',onclick:stopSay}, '■ Stop'), extraNodes);
+}
+function dictComp(box, st, done){
+  const it = st.it;
+  const targets = (it.std && it.std!==it.oral) ? [it.oral, it.std] : [it.oral];
+  let stage = 'ask', typed = '', R = null;
+  const tag = h('div',{class:'tag'}, t('dict_tag'));
+  const draw = () => box.replaceChildren(stage==='ask' ? ask() : fb());
+  function pickGrade(l){ stopSay(); gradeCard(it.id, l); done(l); }
+  function ask(){
+    const inp = h('input',{id:'dc-in',type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:'false',lang:'de','aria-label':t('your_answer'),placeholder:t('dict_ph')});
+    const c = h('div',{class:'panel card'}, tag, h('p',{class:'meta',style:'margin:0;max-width:52ch'}, t('dict_ins')), playRow(it.oral),
+      h('form',{class:'ans-in',style:'width:100%;max-width:560px',onsubmit:ev=>{ev.preventDefault(); typed = inp.value; R = scoreDict(typed, targets); stage = 'fb'; draw();}}, inp, h('button',{class:'btn',type:'submit'}, t('check'))),
+      h('button',{class:'btn ghost',type:'button',onclick:()=>{typed=''; R = scoreDict('', targets); stage='fb'; draw();}}, t('dontknow')));
+    setTimeout(() => inp.focus(), 0);
+    return c;
+  }
+  function fb(){
+    const c = h('div',{class:'panel card'}, tag);
+    const exp = R.best.exp, al = R.best.al;
+    if (typed.trim()){
+      c.append(h('div',{class:'fb '+(R.lvl===2?'ok':(R.lvl===1?'mid':'no')),style:'width:100%;text-align:left'},
+        h('b',null, R.lvl===2 ? t('right') : (R.lvl===1 ? t('almost') : t('wrong'))), ' '+t('yours')+' :',
+        h('div',{class:'dif',style:'margin-top:6px;justify-content:flex-start'}, R.got.map((x,i) => h('span',{class:al.gotOk[i]?'':'extra-w'}, x.raw)))));
+    }
+    c.append(h('div',{class:'meta'}, t('heard')+' :'), h('div',{class:'dif'}, exp.map((x,i) => h('span',{class:al.expOk[i]?'':'miss'}, x.raw))),
+      playRow(it.oral),
+      it.std && it.std!==it.oral ? h('div',{class:'meta'}, t('oral_form')+' : '+it.oral+'  ·  '+t('std_form')+' : '+it.std) : null,
+      h('div',{class:'meta'}, it.fr),
+      gradeButtons(pickGrade, R.lvl));
+    return c;
+  }
+  draw();
+}
+COMP.dict = dictComp;
+
+/* ---------- Vue Écoute ---------- */
+let ecTab = 'dict', DL = null;
+function startDict(){ newSes('dict', dueFirst(DICT).slice(0,8).map(it => ({kind:'dict', it}))); }
+const noAudioNote = () => h('div',{class:'fb'}, t('no_audio'));
+function viewEcoute(root){
+  root.append(h('h2',null,tl('tab_ecoute')), h('p',{class:'meta'}, t('ec_intro')));
+  const tabs = [['dict','ec_dict'],['dial','ec_dial'],['oral','ec_oral']];
+  root.append(h('div',{class:'toolbar'}, h('div',{class:'seg',role:'group','aria-label':tl('tab_ecoute')}, tabs.map(([id,k]) =>
+    h('button',{type:'button','aria-pressed':ecTab===id,onclick:()=>{ecTab=id; DL=null; render();}}, t(k))))));
+  if (ecTab==='oral') return viewOral(root);
+  if (ecTab==='dial') return viewDialogs(root);
+  if (!audioOK()){ root.append(noAudioNote()); return; }
+  if (!SES.dict) startDict();
+  const host = h('div'); root.append(host);
+  runSes(host, 'dict', {again:()=>{startDict(); render();}, empty:() => 'Toutes les dictées sont planifiées pour plus tard.'});
+}
+function viewOral(root){
+  const rows = ORAL.map(r => h('tr',null,
+    h('td',null, h('b',null,r[0])), h('td',null,r[1]), h('td',null,r[2]),
+    h('td',null, r[3], ' ', speakBtn(r[3]))));
+  root.append(h('div',{class:'tbl'}, h('table',null,
+    h('tr',null, [t('oral_form'), t('std_form'), 'Sens', 'Exemple'].map(x => h('th',null,x))), rows)),
+    h('p',{class:'meta'}, 'Ces formes se disent et se comprennent, mais ne s\'écrivent pas dans un courrier ou un devoir. Elles reviennent dans les dictées et les dialogues de cet onglet.'));
+}
+function viewDialogs(root){
+  if (!DL){
+    root.append(h('div',{class:'modes'}, DIAL.map(d => h('button',{class:'mode',type:'button',onclick:()=>{
+      DL = {d, stage:'listen', qi:0, score:0, picked:null, ord:d.qs.map(q => shuffle(q.o.map((_,i)=>i)))}; render();
+    }}, h('b',null, S.imm===0 ? d.title[0] : d.title[1]), h('span',null, S.best['dl-'+d.id]!=null ? 'Meilleur score : '+S.best['dl-'+d.id]+'/'+d.qs.length : d.qs.length+' questions')))));
+    return;
+  }
+  const d = DL.d;
+  const lineEl = (l, i) => h('p',null, h('span',{class:'sp'}, l[0]+' : '), l[1], l[2] ? h('span',{class:'meta'}, '  → '+l[2]) : null);
+  const transcript = h('div',{class:'transcript fb',hidden:DL.stage==='listen' && audioOK()}, d.lines.map(lineEl));
+  const playAll = rate => sayLines(d.lines.map(l => ({text:l[1], voice:l[0]==='A'?'buttery':'airy'})), {rate});
+  const back = h('button',{class:'btn ghost',type:'button',onclick:()=>{DL=null; render();}}, '← '+t('back'));
+  if (DL.stage==='listen'){
+    const tgl = h('button',{class:'btn ghost',type:'button',onclick:()=>{ transcript.hidden = !transcript.hidden; tgl.textContent = transcript.hidden ? t('show_text') : t('hide_text'); }}, transcript.hidden ? t('show_text') : t('hide_text'));
+    root.append(h('div',{class:'panel'}, h('div',{class:'tag meta'}, t('dial_tag')), h('h3',null, S.imm===0 ? d.title[0] : d.title[1]), h('p',{class:'meta'}, t('dial_ins')),
+      audioOK() ? h('div',{class:'actions',style:'display:flex;gap:10px;flex-wrap:wrap'},
+        h('button',{class:'btn',type:'button',onclick:()=>playAll(1)}, '▶ '+t('listen')),
+        h('button',{class:'btn ghost',type:'button',onclick:()=>playAll(0.8)}, '▶ '+t('slow')),
+        h('button',{class:'btn ghost',type:'button',onclick:stopSay}, '■ Stop'), tgl) : noAudioNote(),
+      transcript,
+      h('div',{style:'margin-top:14px;display:flex;gap:10px;flex-wrap:wrap'}, h('button',{class:'btn',type:'button',onclick:()=>{DL.stage='q'; render();}}, t('to_questions')), back)));
+    return;
+  }
+  if (DL.stage==='q'){
+    const q = d.qs[DL.qi], ord = DL.ord[DL.qi];
+    const ev = d.lines[q.ev];
+    root.append(
+      h('div',{class:'prog',role:'progressbar','aria-valuemin':0,'aria-valuemax':d.qs.length,'aria-valuenow':DL.qi}, h('i',{style:'width:'+(DL.qi/d.qs.length*100)+'%'})),
+      h('div',{class:'panel'},
+        h('div',{class:'meta'}, t('question')+' '+(DL.qi+1)+' / '+d.qs.length),
+        h('p',{class:'q'}, qLoc(q.q)),
+        audioOK() ? h('div',{style:'margin-top:8px'}, h('button',{class:'btn ghost',type:'button',onclick:()=>playAll(1)}, '▶ '+t('again_dial')), ' ', h('button',{class:'btn ghost',type:'button',onclick:stopSay}, '■ Stop')) : null,
+        h('div',{class:'opts'}, ord.map(oi => {
+          const b = h('button',{class:'opt',type:'button',disabled:DL.picked!==null,onclick:()=>{
+            DL.picked = oi; if (oi===q.a) DL.score++; render();
+          }}, oLoc(q.o[oi]));
+          if (DL.picked!==null){ if (oi===q.a) b.classList.add('right'); else if (oi===DL.picked) b.classList.add('wrong'); }
+          return b;
+        })),
+        DL.picked!==null ? h('div',{class:'fb '+(DL.picked===q.a?'ok':'no')}, h('b',null, DL.picked===q.a ? t('right') : t('wrong')), '  ', h('span',{class:'sp'}, ev[0]+' : '), ev[1], ev[2] ? h('div',{class:'meta'}, t('standard')+' : '+ev[2]) : null) : null,
+        DL.picked!==null ? h('div',{style:'margin-top:14px'}, h('button',{class:'btn',type:'button',onclick:()=>{
+          DL.picked = null; DL.qi++; if (DL.qi >= d.qs.length){ DL.stage='res'; const k='dl-'+d.id; if ((S.best[k]||0) < DL.score){ S.best[k] = DL.score; save(); } } render();
+        }}, DL.qi===d.qs.length-1 ? t('result') : t('next'))) : null));
+    return;
+  }
+  transcript.hidden = false;
+  root.append(h('div',{class:'panel card'}, h('div',{class:'tag'}, t('score')), h('div',{class:'score'}, DL.score+'/'+d.qs.length),
+    h('div',{style:'text-align:left;width:100%'}, h('b',null, t('transcript')), transcript),
+    audioOK() ? h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;justify-content:center'}, h('button',{class:'btn ghost',type:'button',onclick:()=>playAll(1)}, '▶ '+t('again_dial')), h('button',{class:'btn ghost',type:'button',onclick:stopSay}, '■ Stop')) : null,
+    h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;justify-content:center'},
+      h('button',{class:'btn',type:'button',onclick:()=>{ DL = {d, stage:'listen', qi:0, score:0, picked:null, ord:d.qs.map(q => shuffle(q.o.map((_,i)=>i)))}; render(); }}, t('replay')),
+      back)));
+}
+
+GRAMMAR.push({t:'14. L\'allemand parlé : formes orales', html: `
+  <p>À l'oral, et surtout en famille, les Allemands raccourcissent tout : la finale <i>-t</i> tombe (<b>nich</b>, <b>is</b>), le <i>-en</i> devient <i>-n</i> (<b>ham</b>, <b>gehn</b>), et le pronom <i>du</i> se colle au verbe dans les questions (<b>haste</b>, <b>kannste</b>). L'article <i>ein</i> perd son début (<b>'ne</b>, <b>'nen</b>, <b>'n</b>).</p>
+  <div class="tbl"><table>
+    <tr><th>À l'oral</th><th>Forme standard</th><th>Sens</th></tr>
+    ${ORAL.map(r => '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')}
+  </table></div>
+  <div class="rule">Haste mal 'nen Moment ? = Hast du mal einen Moment ?<br>Ham wa noch Brot ? = Haben wir noch Brot ?<br>Ich weiß nich, was ich kochen soll. = Ich weiß nicht, was ich kochen soll.</div>
+  <p>Ce n'est pas du « mauvais » allemand : c'est la langue parlée. Pour la <b>comprendre</b>, entraînez l'oreille dans l'onglet Écoute. Pour <b>écrire</b>, gardez la forme standard.</p>`});
+
+/* ---------- Parler : shadowing et jeux de rôle ---------- */
+function shadowPool(){
+  const out = [];
+  S.mine.forEach(m => { const p = String(m).split('|'); if (p[0]) out.push({id:'sh-'+hashStr(p[0]), text:p[0], fr:p[1]||'', mine:true}); });
+  W.filter(w => CHUNK.has(w.theme)).forEach(w => out.push({id:'sh-'+w.id, text:w.de, fr:w.fr}));
+  DICT.forEach(d => out.push({id:'sh-'+d.id, text:d.oral, fr:d.fr}));
+  return out;
+}
+function pickShadow(n){
+  const t0 = day();
+  const due = x => { const c = S.cards[x.id]; return !c || c.due <= t0; };
+  const pool = shadowPool().filter(due);
+  const mine = shuffle(pool.filter(x => x.mine)), rest = shuffle(pool.filter(x => !x.mine));
+  return mine.concat(rest).slice(0, n);
+}
+/* Micro : dictée vocale du navigateur de Claude. start() doit partir directement d'un clic. */
+function micControl(onText, onStateChange){
+  if (!dic) return null;
+  let state = 'idle';
+  const btn = h('button',{class:'btn ghost',type:'button'});
+  const label = () => { btn.textContent = (state==='idle' ? '🎤 ' : '■ ') + (state==='idle' ? t('mic') : t('mic_stop')); };
+  label();
+  const u1 = dic.onFinal(e => onText(e.text));
+  const u2 = dic.onState(e => { state = e.state; label(); if (onStateChange) onStateChange(state, e.reason); });
+  addCleanup(() => { u1(); u2(); try { if (dic.active()) dic.stop().catch(()=>{}); } catch(e){} });
+  btn.addEventListener('click', () => {
+    if (state==='idle'){
+      stopSay();
+      dic.start({language:'de'}).catch(err => { state = 'idle'; label(); if (onStateChange) onStateChange('error', err && err.code); });
+    } else dic.stop().catch(()=>{});
+  });
+  return btn;
+}
+function shadowComp(box, st, done){
+  const it = st.it;
+  let heard = '', stage = 'listen', micErr = false, shown = true;
+  const tag = h('div',{class:'tag'}, t('sh_tag'));
+  const pickGrade = l => { stopSay(); gradeCard(it.id, l); done(l); };
+  const recBox = h('div',{style:'width:100%'});
+  const upd = () => {
+    recBox.replaceChildren();
+    if (micErr) recBox.append(h('div',{class:'meta'}, t('mic_na')));
+    else if (heard) recBox.append(h('div',{class:'meta'}, t('recognized')+' : '+heard));
+  };
+  const mic = micControl(tx => { heard = (heard + ' ' + tx).trim(); upd(); }, (s) => {
+    if (s==='error'){ micErr = true; upd(); }
+    if (s==='idle' && heard && stage==='listen'){ stage = 'rate'; draw(); }
+  });
+  const txt = h('div',{class:'big',hidden:!shown}, it.text);
+  const frEl = h('div',{class:'meta',hidden:!shown}, it.fr);
+  const tgl = h('button',{class:'btn ghost',type:'button',onclick:()=>{ shown = !shown; txt.hidden = !shown; frEl.hidden = !shown; tgl.textContent = shown ? t('hide_text') : t('show_text'); }}, t('hide_text'));
+  const draw = () => {
+    const c = h('div',{class:'panel card'}, tag, h('p',{class:'meta',style:'margin:0;max-width:56ch'}, t('sh_ins')), txt, frEl, playRow(it.text, tgl));
+    if (!audioOK()) c.append(noAudioNote());
+    if (stage==='listen'){
+      c.append(h('div',{class:'actions'}, mic, h('button',{class:'btn',type:'button',onclick:()=>{ stage='rate'; draw(); }}, t('said'))), recBox);
+    } else {
+      let sugg = null;
+      if (heard){
+        const exp = toks(it.text), got = toks(heard), al = align(exp, got);
+        const e = al.errors, len = exp.length;
+        sugg = e===0 ? 2 : (e <= Math.max(1, Math.floor(len*0.25)) ? 1 : 0);
+        c.append(h('div',{class:'meta'}, t('recognized')+' :'), h('div',{class:'dif'}, exp.map((x,i) => h('span',{class:al.expOk[i]?'':'miss'}, x.raw))), h('div',{class:'meta'}, heard));
+      } else if (!micErr && dic) c.append(h('div',{class:'meta'}, t('none_heard')));
+      c.append(gradeButtons(pickGrade, sugg));
+    }
+    box.replaceChildren(c);
+  };
+  draw();
+}
+COMP.shadow = shadowComp;
+function startShadow(){ newSes('shadow', pickShadow(6).map(it => ({kind:'shadow', it}))); }
+
+/* ---------- Jeux de rôle avec Claude ---------- */
+const SCENES = [
+ {id:'repas', title:['Repas de famille','Familienessen'], role:'Marianne, la mère de Lena', setup:"Tu joues Marianne, 58 ans, la mère de Lena. Tu reçois pour le déjeuner du dimanche Lena et son compagnon (l'apprenant). Vous êtes à table : tu proposes des plats, tu demandes comment ils vont, tu parles de la semaine et du week-end.", goal:['Se servir, remercier, féliciter la cuisinière, parler de sa semaine.','Sich bedienen, sich bedanken, das Essen loben, von der Woche erzählen.']},
+ {id:'beaux', title:['Petite conversation avec les beaux-parents','Gespräch mit den Schwiegereltern'], role:'Klaus, le beau-père', setup:"Tu joues Klaus, 62 ans, le beau-père de l'apprenant, retraité, qui aime le jardinage et le football. C'est la première fois que vous avez une vraie conversation à deux pendant que les autres préparent le café. Tu poses des questions sur son travail, sa famille en France, ses loisirs.", goal:['Parler de son travail, de sa famille et de ses loisirs, poliment, avec « du ».','Über Arbeit, Familie und Hobbys sprechen.']},
+ {id:'cuisine', title:['Aider en cuisine','In der Küche helfen'], role:'Marianne, la belle-mère', setup:"Tu joues Marianne, la belle-mère de l'apprenant. Il propose de t'aider à préparer le dîner : tu lui donnes des tâches (couper, mettre la table, apporter les verres) avec des phrases simples et des directions (in die Küche, auf den Tisch, ins Wohnzimmer).", goal:['Comprendre des consignes et utiliser Wo / Wohin.','Anweisungen verstehen und Wo / Wohin benutzen.']},
+ {id:'tel', title:['Téléphoner à la famille','Telefonat mit der Familie'], role:'Lena, la compagne de l\'apprenant', setup:"Tu joues Lena, qui appelle l'apprenant en fin d'après-midi : vous organisez la soirée chez ses parents (heure d'arrivée, ce qu'il faut apporter, qui vient). Ton ton est détendu et familier.", goal:['Fixer une heure, demander ce qu\'on apporte, réagir.','Eine Uhrzeit ausmachen, fragen, was man mitbringt.']},
+ {id:'courses', title:['Faire les courses ensemble','Zusammen einkaufen'], role:'Tom, un ami', setup:"Tu joues Tom, un ami qui fait les courses avec l'apprenant pour une soirée barbecue. Vous décidez de ce qu'il faut acheter, vous comparez les prix, vous réagissez de façon familière.", goal:['Décider, comparer, réagir (echt ? na klar !).','Entscheiden, vergleichen, reagieren.']}
+];
+let RP = {scene:null, turns:[], busy:false, fix:'', help:'', phrases:[], err:'', ended:false, auto:true};
+function rpHistory(){ return RP.turns.map(x => (x.role==='assistant' ? 'Claude' : 'Apprenant')+' : '+x.content).join('\n'); }
+function rpInstr(sc){
+  return 'Tu animes un jeu de rôle pour un apprenant francophone d\'allemand de niveau A2. Scène : '+sc.setup+
+    '\nRègles : tu écris UNIQUEMENT en allemand, 1 à 2 phrases courtes, dans une langue parlée naturelle de niveau A2 (tu peux employer des formes orales comme « nich », « ham wa », « haste » et des réactions comme « echt ? » ou « na klar »). Tu relances presque toujours par une question. Tu ne corriges pas l\'apprenant et tu ne sors pas du rôle. Pas de mise en forme markdown, pas de nom de personnage au début, pas de guillemets autour de la réplique.';
+}
+function rpErr(e){ return e && e.code==='not_granted' ? 'Réponse refusée. Vous pouvez la réactiver dans les permissions de la page.' : (e && e.code==='rate_limited' ? 'Trop de demandes. Réessayez dans une minute.' : t('rp_err')); }
+async function rpAsk(extra){
+  RP.busy = true; RP.err = ''; renderIfRole();
+  try {
+    const r = await smp(rpInstr(RP.scene)+'\n\nConversation jusqu\'ici :\n'+(rpHistory()||'(aucune)')+'\n\n'+extra, {cache:false});
+    const txt = ((r && r.text) || '').trim().replace(/^(Claude|Marianne|Klaus|Lena|Tom)\s*:\s*/,'');
+    if (txt){ RP.turns.push({role:'assistant', content:txt}); if (RP.auto && audioOK()) say(txt); }
+  } catch(e){ RP.err = rpErr(e); }
+  RP.busy = false; renderIfRole();
+}
+function renderIfRole(){ if (curTab()==='parler' && parlerTab==='role'){ const keep = document.getElementById('rp-in'); const v = keep ? keep.value : ''; render(); const n = document.getElementById('rp-in'); if (n && v) n.value = v; } }
+async function rpHelp(){
+  const last = [...RP.turns].reverse().find(x => x.role==='assistant'); if (!last) return;
+  RP.help = '…'; RP.busy = true; renderIfRole();
+  try {
+    const r = await smp('Un apprenant francophone (A2) joue la scène suivante : '+RP.scene.setup+'\nDernière réplique en allemand : « '+last.content+' »\nExplique en français, en 3 lignes maximum, le sens de cette réplique. Propose ensuite 2 façons simples d\'y répondre en allemand, chacune suivie de sa traduction française entre parenthèses. Pas de mise en forme markdown.', {cache:false});
+    RP.help = (r && r.text || '').trim();
+  } catch(e){ RP.help = rpErr(e); }
+  RP.busy = false; renderIfRole();
+}
+function immRule(){
+  return S.imm===0 ? 'Rédige les explications en français.'
+    : (S.imm===1 ? 'Pour chaque erreur, écris une remarque courte en allemand simple (A2), puis la règle de grammaire en français.'
+      : 'Écris les remarques en allemand simple (A2), mais garde le nom de la règle de grammaire en français entre parenthèses.');
+}
+async function rpEnd(){
+  const me = RP.turns.filter(x => x.role==='user'); if (!me.length) return;
+  RP.ended = true; RP.fix = 'Correction en cours…'; RP.busy = true; renderIfRole();
+  try {
+    const r = await smp('Voici un jeu de rôle d\'allemand (A2) entre « Claude » et un apprenant francophone. Scène : '+RP.scene.setup+'\n\nConversation :\n'+rpHistory()+
+      '\n\nCorrige UNIQUEMENT les répliques de l\'apprenant. Pour chaque réplique qui contient une erreur, écris : la réplique de l\'apprenant, puis « Correct : » avec la version corrigée, puis la raison. '+immRule()+' Ne cite pas les répliques déjà justes. Termine par « À retenir : » avec la règle la plus importante. Puis écris exactement 3 lignes qui commencent par « REPETER: », chacune avec une phrase allemande courte et naturelle (10 mots maximum, langue parlée) tirée de la scène, suivie de « | » puis de sa traduction française. Pas de mise en forme markdown.', {cache:false});
+    const full = (r && r.text || '').trim();
+    RP.phrases = full.split('\n').filter(l => /^REPETER\s*:/i.test(l.trim())).map(l => l.replace(/^\s*REPETER\s*:\s*/i,'').trim()).filter(Boolean).slice(0,3);
+    RP.fix = full.split('\n').filter(l => !/^REPETER\s*:/i.test(l.trim())).join('\n').trim() || 'Aucune erreur à signaler.';
+  } catch(e){ RP.fix = rpErr(e); }
+  RP.busy = false; renderIfRole();
+}
+function viewRole(root){
+  if (!smp){ root.append(h('div',{class:'fb'}, t('rp_na'))); return; }
+  if (!RP.scene){
+    root.append(h('p',{class:'meta'}, t('rp_intro')), h('div',{class:'modes'}, SCENES.map(sc => h('button',{class:'mode',type:'button',onclick:()=>{
+      RP = {scene:sc, turns:[], busy:false, fix:'', help:'', phrases:[], err:'', ended:false, auto:RP.auto};
+      render(); rpAsk('Écris la toute première réplique de ton personnage pour lancer la scène.');
+    }}, h('b',null, S.imm===0 ? sc.title[0] : sc.title[1]), h('span',null, S.imm===0 ? sc.goal[0] : sc.goal[1])))));
+    return;
+  }
+  const sc = RP.scene;
+  const bubbles = h('div',{class:'chat','aria-live':'polite'}, RP.turns.map(x => h('div',{class:'bubble'+(x.role==='user'?' me':'')},
+    x.content, x.role==='assistant' ? [' ', speakBtn(x.content)] : null)),
+    RP.busy && !RP.ended ? h('div',{class:'bubble meta'}, '… '+t('rp_busy')) : null);
+  root.append(h('div',{class:'toolbar'}, h('b',null, t('rp_scene')+' : '+(S.imm===0 ? sc.title[0] : sc.title[1])),
+    h('button',{class:'btn ghost',type:'button',onclick:()=>{ RP = {scene:null, turns:[], busy:false, fix:'', help:'', phrases:[], err:'', ended:false, auto:RP.auto}; render(); }}, t('rp_new'))),
+    h('div',{class:'meta'}, S.imm===0 ? sc.goal[0] : sc.goal[1]), bubbles);
+  if (RP.err) root.append(h('div',{class:'fb no'}, RP.err));
+  if (RP.help && !RP.ended) root.append(h('div',{class:'fb wr-out'}, RP.help));
+  if (!RP.ended){
+    const inp = h('input',{id:'rp-in',type:'text',autocomplete:'off',autocapitalize:'sentences',spellcheck:'false',lang:'de','aria-label':t('rp_ph'),placeholder:t('rp_ph'),disabled:RP.busy});
+    const send = () => { const v = inp.value.trim(); if (!v || RP.busy) return; RP.turns.push({role:'user', content:v}); RP.help = ''; rpAsk('Écris maintenant la prochaine réplique de ton personnage, en réagissant à ce que l\'apprenant vient de dire.'); };
+    const mic = micControl(tx => { inp.value = (inp.value + tx).trimStart(); }, null);
+    root.append(h('form',{class:'ans-in',onsubmit:ev=>{ev.preventDefault(); send();}}, inp, mic, h('button',{class:'btn',type:'submit',disabled:RP.busy}, t('rp_send'))),
+      h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center'},
+        h('button',{class:'btn ghost',type:'button',disabled:RP.busy||!RP.turns.length,onclick:rpHelp}, t('rp_help')),
+        h('button',{class:'btn ghost',type:'button',disabled:RP.busy||!RP.turns.some(x => x.role==='user'),onclick:rpEnd}, t('rp_end')),
+        audioOK() ? h('label',{class:'meta'}, h('input',{type:'checkbox',checked:RP.auto,onchange:e=>{RP.auto=e.target.checked;}}), ' '+t('rp_auto')) : null));
+    if (!RP.busy) setTimeout(() => inp.focus(), 0);
+  } else {
+    root.append(h('h2',null,t('rp_fix')), h('div',{class:'fb wr-out'}, RP.fix));
+    if (RP.phrases.length){
+      root.append(h('h2',null,t('rp_phr')), ...RP.phrases.map(p => {
+        const [de, fr] = p.split('|').map(x => x.trim());
+        const added = S.mine.some(m => m.split('|')[0]===de);
+        return h('div',{class:'panel',style:'margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between'},
+          h('div',null, h('b',null,de), speakBtn(de), fr ? h('div',{class:'meta'}, fr) : null),
+          h('button',{class:'btn ghost',type:'button',disabled:added,onclick:ev=>{ if (S.mine.length<60) S.mine.push(de+'|'+(fr||'')); save(); ev.target.disabled = true; ev.target.textContent = t('rp_added'); }}, added ? t('rp_added') : t('rp_add')));
+      }));
+    }
+  }
+}
+
+/* ---------- Vue Parler ---------- */
+let parlerTab = 'shadow';
+function viewParler(root){
+  root.append(h('h2',null,tl('tab_parler')),
+    h('div',{class:'toolbar'}, h('div',{class:'seg',role:'group'}, [['shadow','Shadowing'],['role','Jeu de rôle']].map(([id,l]) =>
+      h('button',{type:'button','aria-pressed':parlerTab===id,onclick:()=>{parlerTab=id; render();}}, S.imm===2 && id==='role' ? 'Rollenspiel' : l)))));
+  if (parlerTab==='role') return viewRole(root);
+  if (!SES.shadow) startShadow();
+  const host = h('div'); root.append(host);
+  runSes(host, 'shadow', {again:()=>{startShadow(); render();}, empty:() => 'Toutes les phrases sont planifiées pour plus tard.'});
+}
+
+/* ---------- Production écrite ---------- */
+const TASKS = [
+ {title:'Décrire une image ou votre bureau', ins:'Décrivez une pièce ou un bureau avec autant de phrases que possible. Utilisez les prépositions locales (an, auf, hinter, in, neben, über, unter, vor, zwischen) avec le bon cas.', hint:'Vocabulaire : der Bildschirm, der Computer, die Brieftasche, das Bild, der Rahmen, der Schreibtisch, die Katze, die Heizung, die Lampe, die Pflanze, der Zettel, die Uhr, das Fenster, die Papierrollen, die Steckdose, der Fotoapparat, der Regenschirm, die Tasse, das Regal.'},
+ {title:'sondern', ins:'Complétez : « Paul ist nicht um 20 Uhr angekommen, sondern … » et « Paul hat keine Weinflasche mitgebracht, sondern … ». Ajoutez deux phrases de votre choix avec nicht ou kein … sondern.', hint:''},
+ {title:'denn', ins:'Complétez : Ich lerne Deutsch, denn … / Ich reise ins Ausland, denn … / Ich mag (nicht) tanzen, denn … / Ich mag meine Arbeit, denn … / Ich mag meine Arbeit nicht, denn … Après denn, l\'ordre des mots reste normal : sujet, puis verbe.', hint:''},
+ {title:'Récit de voyage', ins:'Racontez un voyage en 6 phrases au moins, avec seit, aus, mit, nach, bei, durch et für.', hint:''},
+ {title:'Aller à… (in, zu, nach, auf, an)', ins:'Écrivez 8 phrases « Wir gehen … » avec in + accusatif, zu + datif, nach Hause, auf + accusatif et an + accusatif.', hint:''},
+ {title:'Les verbes modaux', ins:'Écrivez 6 phrases, une par verbe : können, müssen, wollen, dürfen, sollen et möchte. Le deuxième verbe part à l\'infinitif, en fin de phrase.', hint:''}
+];
+let prod = {i:0, text:'', out:''};
+function wrPrompt(txt){
+  return 'Tu es professeur d\'allemand pour un francophone de niveau A2. Consigne de l\'exercice : ' + TASKS[prod.i].ins +
+    '\n\nPhrases de l\'élève :\n' + txt +
+    '\n\nPour chaque phrase, donne la version corrigée (ou « correct » si elle est juste), puis explique chaque erreur en une phrase simple en français : cas, article, genre, ordre des mots, conjugaison ou orthographe. Termine par la règle à retenir en priorité et une phrase modèle plus riche. N\'utilise pas de mise en forme markdown.';
+}
+function viewWrite(root){
+  const task = TASKS[prod.i];
+  const sel = h('select',{id:'wr-task','aria-label':'Consigne',onchange:e=>{prod.i=+e.target.value; prod.out=''; render();}},
+    TASKS.map((x,i) => h('option',{value:String(i)}, x.title)));
+  sel.value = String(prod.i);
+  const ta = h('textarea',{id:'wr-text',rows:'8',lang:'de',spellcheck:'false','aria-label':'Vos phrases',placeholder:'Écrivez vos phrases en allemand, une par ligne.',oninput:e=>{prod.text=e.target.value;}});
+  ta.value = prod.text;
+  const out = h('div',{class:'fb wr-out',hidden:!prod.out}); out.textContent = prod.out;
+  const btn = h('button',{class:'btn',type:'button',onclick:async () => {
+    const txt = ta.value.trim(); if (!txt) return;
+    btn.disabled = true; out.hidden = false; out.textContent = 'Correction en cours…';
+    try {
+      const r = await smp(wrPrompt(txt), {cache:false, onText:({text}) => { out.textContent = text; }});
+      prod.out = (r && r.text) || out.textContent; out.textContent = prod.out;
+    } catch(e){
+      out.textContent = e && e.code==='not_granted' ? 'Correction refusée. Vous pouvez la réactiver dans les permissions de la page.'
+        : (e && e.code==='rate_limited' ? 'Trop de demandes. Réessayez dans une minute.' : 'La correction a échoué. Réessayez dans un instant.');
+      prod.out = out.textContent;
+    } finally { btn.disabled = false; }
+  }}, 'Faire corriger');
+  root.append(
+    h('h2',null,'Production écrite'),
+    h('p',{class:'meta'},'Lire et répondre aux exercices ne suffit pas : il faut aussi écrire ses propres phrases. Choisissez une consigne, écrivez, puis demandez la correction.'),
+    h('div',{class:'toolbar'}, sel),
+    h('div',{class:'wr panel'},
+      h('p',{style:'margin-top:0'}, task.ins),
+      task.hint && h('div',{class:'wr-hint'}, task.hint),
+      ta,
+      h('div',{style:'margin-top:12px'}, smp ? btn : h('p',{class:'meta'},'La correction automatique n\'est pas disponible dans cette vue. Collez vos phrases dans la conversation avec Claude pour les faire corriger.')),
+      out));
+}
+
+/* ---------- Session du matin (entrelacée) ---------- */
+UI.gram = ['Grammaire','Grammatik'];
+function blankify(p){
+  const parts = String(p).split('___');
+  return parts.flatMap((s,i) => i < parts.length-1 ? [s, h('span',{class:'blank'})] : [s]);
+}
+function mcqComp(box, st, done){
+  let picked = null;
+  const draw = () => {
+    const ok = picked===st.ans;
+    box.replaceChildren(h('div',{class:'panel'},
+      h('div',{class:'meta'}, st.tag||''),
+      h('p',{class:'q'}, blankify(st.p)),
+      h('div',{class:'opts'}, st.opts.map(o => {
+        const b = h('button',{class:'opt',type:'button',disabled:picked!==null,onclick:()=>{ picked = o; draw(); }}, o);
+        if (picked!==null){ if (o===st.ans) b.classList.add('right'); else if (o===picked) b.classList.add('wrong'); }
+        return b;
+      })),
+      picked!==null ? h('div',{class:'fb '+(ok?'ok':'no')}, h('b',null, ok ? t('right') : t('wrong')), ' '+st.why) : null,
+      picked!==null ? h('div',{style:'margin-top:14px'}, h('button',{class:'btn',type:'button',onclick:()=>done(ok ? (st.retry ? 1 : 2) : 0)}, t('next'))) : null));
+  };
+  draw();
+}
+COMP.mcq = mcqComp;
+
+function interleave(lists){
+  const rem = lists.map(l => l.slice());
+  const total = rem.reduce((a,l) => a + l.length, 0), out = [];
+  let last = -1;
+  while (out.length < total){
+    let bi = -1, bs = -9;
+    rem.forEach((l,i) => {
+      if (!l.length) return;
+      const sc = l.length/(lists[i].length||1) + (i===last ? -2 : 0) + Math.random()*0.15;
+      if (sc > bs){ bs = sc; bi = i; }
+    });
+    out.push(rem[bi].shift()); last = bi;
+  }
+  return out;
+}
+function buildMorning(){
+  const t0 = day();
+  const dueW = W.filter(w => { const c = S.cards[w.id]; return !c || c.due <= t0; });
+  const seen = shuffle(dueW.filter(w => S.cards[w.id])).slice(0,8), fresh = shuffle(dueW.filter(w => !S.cards[w.id])).slice(0,5);
+  const cards = seen.concat(fresh).slice(0,8).map((w,i) => ({kind:'card', w, mode: i%2 ? 'cloze' : 'fr-de'}));
+  const dicts = audioOK() ? dueFirst(DICT).slice(0,5).map(it => ({kind:'dict', it})) : [];
+  const lieux = dueFirst(LX).slice(0,3).map(item => ({kind:'lieux', item}));
+  const mcq = pick(GQ.concat(PQ),2).map(g => ({kind:'mcq', p:g[0], opts:shuffle(g[1].slice()), ans:g[2], why:g[3], tag:t('gram')}));
+  const sh = audioOK() ? pickShadow(1).map(it => ({kind:'shadow', it})) : [];
+  return interleave([cards, dicts, lieux, mcq, sh]);
+}
+function startMorning(){ newSes('jour', buildMorning()); }
+function markDay(){
+  const d = day();
+  if (!S.days.includes(d)){ S.days.push(d); S.days.sort((a,b) => a-b); if (S.days.length > 400) S.days.splice(0, S.days.length-400); save(); }
+}
+function streak(){
+  const set = new Set(S.days); let d = day(); if (!set.has(d)) d--;
+  let n = 0; while (set.has(d)){ n++; d--; }
+  return n;
+}
+function viewJour(root){
+  if (SES.jour && SES.jour.day !== day()) delete SES.jour;
+  const today = day(), done = S.days.includes(today);
+  const dueN = W.filter(w => { const c = S.cards[w.id]; return !c || c.due <= today; }).length;
+  const dots = h('div',{class:'dots',role:'img','aria-label':t('streak')+' : '+streak()+' '+t('days')}, Array.from({length:14}, (_,i) => {
+    const d = today-13+i;
+    return h('i',{class:(S.days.includes(d)?'on ':'')+(d===today?'today':''),title:new Date(d*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'})});
+  }));
+  root.append(h('h2',null,t('sess_title')), h('p',{class:'meta',style:'max-width:62ch'}, t('jour_intro')),
+    h('div',{class:'stats'},
+      h('div',{class:'stat'}, h('b',null, streak()), h('span',null, t('streak')+' ('+t('days')+')')),
+      h('div',{class:'stat'}, h('b',null, dueN), h('span',null, t('due_cards'))),
+      h('div',{class:'stat'}, h('b',null, done ? '✓' : '–'), h('span',null, done ? t('today_done') : 'Pas encore faite'))),
+    dots);
+  if (!audioOK()) root.append(h('div',{class:'fb',style:'margin-top:12px'}, 'Sans audio, la session saute les dictées et le shadowing. '+t('no_audio')));
+  const box = h('div',{style:'margin-top:20px'}); root.append(box);
+  if (!SES.jour){
+    box.append(h('button',{class:'btn',type:'button',style:'font-size:1.1rem;padding:14px 26px',onclick:()=>{ startMorning(); render(); }}, done ? t('sess_more') : t('sess_start')));
+    return;
+  }
+  runSes(box, 'jour', {onFinish:() => markDay(), againLabel:t('sess_more'), again:()=>{ startMorning(); render(); },
+    extra:() => h('p',null, h('b',null, t('streak')+' : '+streak()+' '+t('days'))), empty:() => 'Aucune carte à réviser aujourd\'hui.'});
+}
+
+/* ---------- Progression, sauvegarde et réglages ---------- */
+let confirmReset = false, impMsg = '', expCode = '';
+function viewProgress(root){
+  const today = day();
+  const cardOf = w => S.cards[w.id];
+  const mastered = W.filter(w => (cardOf(w)||{box:0}).box >= 4).length;
+  const learning = W.filter(w => { const b=(cardOf(w)||{box:0}).box; return b>=1 && b<4; }).length;
+  const dueN = W.filter(w => !cardOf(w) || cardOf(w).due <= today).length;
+  const bests = Object.entries(S.best).filter(([k]) => !k.startsWith('dl-')).map(([,v]) => v);
+  const avg = bests.length ? Math.round(bests.reduce((a,b)=>a+b,0)/bests.length*10) : null;
+  const dictM = DICT.filter(x => (S.cards[x.id]||{box:0}).box >= 4).length;
+  root.append(
+    h('h2',null,'Votre progression'),
+    h('div',{class:'stats'},
+      h('div',{class:'stat'}, h('b',null, streak()), h('span',null, 'jours de suite (série)')),
+      h('div',{class:'stat'}, h('b',null, S.days.length), h('span',null, 'jours de pratique au total')),
+      h('div',{class:'stat'}, h('b',null, mastered+' / '+W.length), h('span',null,'mots et expressions maîtrisés (boîte 4 et plus)')),
+      h('div',{class:'stat'}, h('b',null, learning), h('span',null,'en cours d\'apprentissage')),
+      h('div',{class:'stat'}, h('b',null, dueN), h('span',null,'cartes à réviser aujourd\'hui')),
+      h('div',{class:'stat'}, h('b',null, dictM+' / '+DICT.length), h('span',null,'dictées maîtrisées')),
+      h('div',{class:'stat'}, h('b',null, avg==null?'–':avg+' %'), h('span',null,'moyenne de vos meilleurs quiz'))),
+    h('h2',null,'Par thème'));
+  THEMES.forEach(th => {
+    const ws = byTheme(th.id);
+    const m = ws.filter(w => (cardOf(w)||{box:0}).box >= 4).length;
+    root.append(h('div',{class:'row'}, h('span',null,th.name), h('span',{class:'n'}, m+' / '+ws.length),
+      h('div',{class:'prog'}, h('i',{style:'width:'+(m/ws.length*100)+'%'}))));
+  });
+  const lxM = LX.filter(x => (S.cards[x.id]||{box:0}).box >= 4).length;
+  root.append(h('div',{class:'row'}, h('span',null,'Atelier Wo / Wohin (phrases)'), h('span',{class:'n'}, lxM+' / '+LX.length),
+    h('div',{class:'prog'}, h('i',{style:'width:'+(lxM/LX.length*100)+'%'}))));
+  const E = S.errs || {};
+  if ((E.wo||0)+(E.wohin||0)+(E.woher||0) > 0){
+    root.append(h('h2',null,'Vos confusions'),
+      h('p',{class:'meta'}, 'Erreurs sur le choix de la question : Wo ? '+(E.wo||0)+', Wohin ? '+(E.wohin||0)+', Woher ? '+(E.woher||0)+'. Le chiffre le plus élevé indique la règle à relire en priorité.'));
+  }
+
+  const msg = {
+    off:'La synchronisation automatique n\'est pas disponible dans cette vue. La progression reste dans ce navigateur : utilisez le code de sauvegarde pour la transférer sur un autre appareil.',
+    wait:'Connexion à la synchronisation…',
+    slow:'La synchronisation tarde à répondre. La progression reste enregistrée dans ce navigateur.',
+    ok:'Synchronisée avec votre compte : vous retrouvez votre progression sur vos autres appareils'+(syncAt ? ' (dernier envoi à '+new Date(syncAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+').' : '.'),
+    error:'La synchronisation a échoué pour l\'instant. La progression reste enregistrée dans ce navigateur ; le code de sauvegarde ci-dessous sert de secours.'
+  }[syncState] || '';
+  const ta1 = h('textarea',{class:'code',readonly:'readonly',rows:'4','aria-label':'Code de sauvegarde'}); ta1.value = expCode;
+  const ta2 = h('textarea',{class:'code',id:'imp-code',rows:'4','aria-label':'Coller un code de sauvegarde',placeholder:'Collez ici un code exporté depuis un autre appareil'});
+  root.append(h('h2',null,'Sauvegarde et synchronisation'),
+    h('div',{class:'fb'}, msg),
+    h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'},
+      h('button',{class:'btn ghost',type:'button',onclick:()=>{ expCode = exportCode(); render(); setTimeout(() => { const t1 = document.querySelector('textarea[readonly]'); if (t1){ t1.focus(); t1.select(); try { navigator.clipboard.writeText(expCode).catch(()=>{}); } catch(e){} } }, 0); }}, 'Exporter un code')),
+    expCode ? h('div',null, h('p',{class:'meta'}, 'Code copié si votre navigateur l\'autorise. Sinon, sélectionnez-le et copiez-le.'), ta1) : null,
+    h('div',{style:'margin-top:12px'}, ta2,
+      h('div',{style:'margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap'},
+        h('button',{class:'btn ghost',type:'button',onclick:()=>{
+          const r = importCode(ta2.value);
+          impMsg = r==='ok' ? 'Progression fusionnée avec succès.' : (r==='same' ? 'Rien de nouveau dans ce code : votre progression est déjà à jour.' : 'Code invalide. Vérifiez que vous l\'avez copié en entier.');
+          Object.keys(SES).forEach(k => delete SES[k]); render();
+        }}, 'Importer'), impMsg ? h('span',{class:'meta',role:'status'}, impMsg) : null)));
+
+  root.append(h('h2',null,'Immersion progressive'),
+    h('p',{class:'meta',style:'max-width:62ch'}, 'Le réglage en haut de page change la langue des consignes et des retours. « Français » : tout en français. « Bilingue » : consignes en allemand, avec la traduction entre parenthèses, et questions d\'écoute en allemand. « Deutsch » : tout en allemand. Les explications de grammaire restent en français, car elles servent à comprendre la règle. Passez au niveau suivant quand vous lisez les consignes sans hésiter.'));
+
+  root.append(h('p',{class:'meta',style:'margin-top:20px;max-width:62ch'}, 'Chaque carte monte d\'une boîte quand vous la réussissez (« Facile » : boîte suivante, « Difficile » : demain, « Raté » : retour à la première boîte). Les intervalles sont de 1, 2, 4, 8 puis 16 jours.'));
+  root.append(confirmReset
+    ? h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;align-items:center'}, h('span',null,'Effacer toute la progression, y compris la copie synchronisée ?'),
+        h('button',{class:'btn no',type:'button',onclick:()=>{
+          S.cards = {}; S.best = {}; S.errs = {wo:0,wohin:0,woher:0}; S.days = []; S.mine = []; S.resetAt = Date.now();
+          saveLocal(); doPush(); Object.keys(SES).forEach(k => delete SES[k]); Q = null; DL = null; expCode = ''; impMsg = ''; confirmReset = false; render();
+        }},'Oui, effacer'),
+        h('button',{class:'btn ghost',type:'button',onclick:()=>{confirmReset=false;render();}},'Annuler'))
+    : h('button',{class:'btn ghost',type:'button',onclick:()=>{confirmReset=true;render();}},'Réinitialiser'));
+}
+
+render();
+(async () => {
+  const use = async n => { try { return window.claude && window.claude.use ? await window.claude.use(n) : null; } catch(e){ return null; } };
+  [tts, smp, dic] = await Promise.all([use('tts'), use('sample'), use('dictation')]);
+  const a = document.activeElement;
+  if ((tts || smp || dic) && !(a && ['INPUT','TEXTAREA'].includes(a.tagName))) render();
+  initSync();
+})();
+</script>
